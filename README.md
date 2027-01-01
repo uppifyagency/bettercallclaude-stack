@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-3.0.0-blue" alt="Versione 3.0.0"></a>
+  <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/version-3.1.0-blue" alt="Versione 3.1.0"></a>
   <a href="https://github.com/uppifyagency/bettercallclaude-stack/actions/workflows/ci.yml"><img src="https://github.com/uppifyagency/bettercallclaude-stack/actions/workflows/ci.yml/badge.svg" alt="Stato dei test"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-green" alt="Licenza AGPL-3.0"></a>
 </p>
@@ -33,6 +33,8 @@ Versione derivata e **non ufficiale** di [BetterCallClaude Italia](https://githu
 
 > [!WARNING]
 > **Nessun filtro controlla che cosa esce dal tuo computer.** Leggi [Prima di usarlo su un cliente vero](#prima-di-usarlo-su-un-cliente-vero).
+
+Per provare i ricorsi con Codex, leggi la [guida alla verifica indipendente con Astra](docs/stack/ricorsi-astra.md).
 
 ## Che cosa ho migliorato
 

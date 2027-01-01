@@ -1,4 +1,4 @@
-[![Version](https://img.shields.io/badge/version-3.0.0-blue)](https://github.com/uppifyagency/bettercallclaude-stack/releases)
+[![Version](https://img.shields.io/badge/version-3.1.0-blue)](https://github.com/uppifyagency/bettercallclaude-stack/releases)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-green)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Cowork%20Desktop-orange)](https://claude.ai)
 [![Buy Me a Coffee](https://img.shields.io/badge/support-Buy%20Me%20a%20Coffee-yellow)](https://buymeacoffee.com/federicocesconi)
@@ -9,7 +9,7 @@
 
 <p align="center"><strong>Plugin di Intelligenza Legale Italiana per Cowork Desktop</strong></p>
 
-> **Versione derivata e non ufficiale.** Questo è BetterCallClaude Stack, costruito su [BetterCallClaude Italia](https://github.com/fedec65/bettercallclaude_italia) di Federico Cesconi. Le novità della 3.0.0 sono nel [README principale](../README.md).
+> **Versione derivata e non ufficiale.** Questo è BetterCallClaude Stack, costruito su [BetterCallClaude Italia](https://github.com/fedec65/bettercallclaude_italia) di Federico Cesconi. Le novità della 3.1.0 sono nel [README principale](../README.md).
 >
 > Claude Code: `/plugin install bettercallclaude-italia --marketplace uppifyagency/bettercallclaude-stack`
 >
