@@ -172,4 +172,4 @@ Verifica di esistenza delle citazioni giuridiche italiane. NON verifica l'implic
 
 ## Privacy
 
-Tutte le chiamate MCP passano dall'hook PreToolUse di rilevamento del segreto professionale (`hooks/hooks.json`). In modalita `strict` i contenuti con indicatori forti di privilegio (Art. 622 CP, segreto professionale) vengono bloccati prima di lasciare la macchina. Dettagli: comando `/bettercallclaude-italia:privacy`.
+Il plugin non filtra le chiamate MCP: invia ai server solo termini giuridici generici.

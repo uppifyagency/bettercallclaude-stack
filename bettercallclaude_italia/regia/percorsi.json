@@ -1,0 +1,430 @@
+{
+  "documento-ricevuto": {
+    "quando": "Arriva un atto, contratto, verbale o una nuova versione da controllare",
+    "documento": true,
+    "passi": [
+      {
+        "id": "confronto",
+        "tipo": "motore",
+        "guarda": [
+          "documento"
+        ],
+        "dopo": [],
+        "file": "01-confronto.md"
+      },
+      {
+        "id": "controparte",
+        "tipo": "verdetto",
+        "agenti": [
+          "italian-legal-adversary"
+        ],
+        "guarda": [
+          "documento",
+          "bozza"
+        ],
+        "dopo": [
+          "confronto"
+        ],
+        "file": "04-contraddittorio.md",
+        "mandato": "Leggi la bozza come la controparte che vuole approfittarne. Boccia se un punto si puo' ritorcere contro il cliente, se manca una tutela essenziale o se una conclusione non regge. Per ogni bocciatura indica punto, danno e correzione. Le differenze di stile non contano. Chiudi con KO solo per un errore che cambia la risposta, una previsione, un importo o un termine, oppure per una fonte che non dice cio' che le e' attribuito. Il resto va in fondo sotto \"Suggerimenti\", con OK."
+      },
+      {
+        "id": "citazioni",
+        "tipo": "verdetto",
+        "agenti": [
+          "italian-citation-specialist"
+        ],
+        "guarda": [
+          "bozza"
+        ],
+        "dopo": [
+          "confronto"
+        ],
+        "file": "06-citazioni.md",
+        "fonti": true,
+        "mandato": "Giudichi solo le citazioni: la fonte esiste, e' vigente, dice cio' che la bozza le attribuisce. Previsioni, percentuali, strategia e argomenti mancanti spettano a un altro giudice: se noti qualcosa scrivilo sotto \"Suggerimenti\" e non incide sull'esito. Chiudi con KO solo se una fonte non esiste, non e' vigente o non dice cio' che le e' attribuito."
+      }
+    ]
+  },
+  "prima-della-firma": {
+    "quando": "Ultimo controllo su un testo da firmare o inviare",
+    "documento": true,
+    "passi": [
+      {
+        "id": "confronto",
+        "tipo": "motore",
+        "guarda": [
+          "documento"
+        ],
+        "dopo": [],
+        "file": "01-confronto.md"
+      },
+      {
+        "id": "controparte",
+        "tipo": "verdetto",
+        "agenti": [
+          "italian-legal-adversary"
+        ],
+        "guarda": [
+          "documento",
+          "bozza"
+        ],
+        "dopo": [
+          "confronto"
+        ],
+        "file": "04-contraddittorio.md",
+        "mandato": "Leggi la bozza come la controparte che vuole approfittarne. Boccia se un punto si puo' ritorcere contro il cliente, se manca una tutela essenziale o se una conclusione non regge. Per ogni bocciatura indica punto, danno e correzione. Le differenze di stile non contano. Chiudi con KO solo per un errore che cambia la risposta, una previsione, un importo o un termine, oppure per una fonte che non dice cio' che le e' attribuito. Il resto va in fondo sotto \"Suggerimenti\", con OK."
+      },
+      {
+        "id": "citazioni",
+        "tipo": "verdetto",
+        "agenti": [
+          "italian-citation-specialist"
+        ],
+        "guarda": [
+          "bozza"
+        ],
+        "dopo": [
+          "confronto"
+        ],
+        "file": "06-citazioni.md",
+        "fonti": true,
+        "mandato": "Giudichi solo le citazioni: la fonte esiste, e' vigente, dice cio' che la bozza le attribuisce. Previsioni, percentuali, strategia e argomenti mancanti spettano a un altro giudice: se noti qualcosa scrivilo sotto \"Suggerimenti\" e non incide sull'esito. Chiudi con KO solo se una fonte non esiste, non e' vigente o non dice cio' che le e' attribuito."
+      }
+    ]
+  },
+  "parere": {
+    "quando": "Quesito che richiede ricerca e una presa di posizione",
+    "passi": [
+      {
+        "id": "ricerca",
+        "tipo": "prodotto",
+        "agenti": [
+          "italian-legal-researcher"
+        ],
+        "guarda": [
+          "documento"
+        ],
+        "dopo": [],
+        "file": "02-ricerca.md",
+        "mandato": "Rispondi alle domande di diritto ricevute. Per ciascuna: la regola in una frase; la norma vigente aperta; le decisioni che hai letto, con il passaggio della Corte e i fatti che la rendono simile o diversa; le decisioni contrarie; se il punto e' davvero controverso. Se la domanda presuppone una risposta, riscrivila in forma neutra e dillo."
+      },
+      {
+        "id": "controparte",
+        "tipo": "verdetto",
+        "agenti": [
+          "italian-legal-adversary"
+        ],
+        "guarda": [
+          "documento",
+          "bozza"
+        ],
+        "dopo": [
+          "ricerca"
+        ],
+        "file": "04-contraddittorio.md",
+        "mandato": "Sostieni la tesi opposta con gli argomenti migliori. Boccia se la bozza non li supera, se non prende posizione o se la conclusione dipende da un fatto non dichiarato. Le differenze di stile non contano. Chiudi con KO solo per un errore che cambia la risposta, una previsione, un importo o un termine, oppure per una fonte che non dice cio' che le e' attribuito. Il resto va in fondo sotto \"Suggerimenti\", con OK."
+      },
+      {
+        "id": "citazioni",
+        "tipo": "verdetto",
+        "agenti": [
+          "italian-citation-specialist"
+        ],
+        "guarda": [
+          "bozza"
+        ],
+        "dopo": [
+          "ricerca"
+        ],
+        "file": "06-citazioni.md",
+        "fonti": true,
+        "mandato": "Giudichi solo le citazioni: la fonte esiste, e' vigente, dice cio' che la bozza le attribuisce. Previsioni, percentuali, strategia e argomenti mancanti spettano a un altro giudice: se noti qualcosa scrivilo sotto \"Suggerimenti\" e non incide sull'esito. Chiudi con KO solo se una fonte non esiste, non e' vigente o non dice cio' che le e' attribuito."
+      }
+    ]
+  },
+  "redazione": {
+    "quando": "Serve un contratto, una lettera o una mail con contenuto giuridico",
+    "passi": [
+      {
+        "id": "ricerca",
+        "tipo": "prodotto",
+        "agenti": [
+          "italian-legal-researcher"
+        ],
+        "guarda": [
+          "documento"
+        ],
+        "dopo": [],
+        "file": "02-ricerca.md",
+        "mandato": "Rispondi alle domande di diritto ricevute. Per ciascuna: la regola in una frase; la norma vigente aperta; le decisioni che hai letto, con il passaggio della Corte e i fatti che la rendono simile o diversa; le decisioni contrarie; se il punto e' davvero controverso. Se la domanda presuppone una risposta, riscrivila in forma neutra e dillo."
+      },
+      {
+        "id": "controparte",
+        "tipo": "verdetto",
+        "agenti": [
+          "italian-legal-adversary"
+        ],
+        "guarda": [
+          "documento",
+          "bozza"
+        ],
+        "dopo": [
+          "ricerca"
+        ],
+        "file": "04-contraddittorio.md",
+        "mandato": "Leggi la bozza come la controparte che vuole approfittarne. Boccia se un punto si puo' ritorcere contro il cliente, se manca una tutela essenziale o se una conclusione non regge. Per ogni bocciatura indica punto, danno e correzione. Le differenze di stile non contano. Chiudi con KO solo per un errore che cambia la risposta, una previsione, un importo o un termine, oppure per una fonte che non dice cio' che le e' attribuito. Il resto va in fondo sotto \"Suggerimenti\", con OK."
+      },
+      {
+        "id": "citazioni",
+        "tipo": "verdetto",
+        "agenti": [
+          "italian-citation-specialist"
+        ],
+        "guarda": [
+          "bozza"
+        ],
+        "dopo": [
+          "ricerca"
+        ],
+        "file": "06-citazioni.md",
+        "fonti": true,
+        "mandato": "Giudichi solo le citazioni: la fonte esiste, e' vigente, dice cio' che la bozza le attribuisce. Previsioni, percentuali, strategia e argomenti mancanti spettano a un altro giudice: se noti qualcosa scrivilo sotto \"Suggerimenti\" e non incide sull'esito. Chiudi con KO solo se una fonte non esiste, non e' vigente o non dice cio' che le e' attribuito."
+      }
+    ]
+  },
+  "impugnazione": {
+    "quando": "Ricorso, appello, controricorso o opposizione da valutare o preparare",
+    "passi": [
+      {
+        "id": "controparte",
+        "tipo": "verdetto",
+        "agenti": [
+          "italian-legal-adversary"
+        ],
+        "guarda": [
+          "documento",
+          "bozza"
+        ],
+        "dopo": [],
+        "file": "04-contraddittorio.md",
+        "mandato": "Per ogni motivo ricava dagli atti, prima di guardare la previsione della bozza, la domanda di diritto e la risposta che daresti tu da giudice. Poi confronta. Boccia se una previsione e' sbagliata o non regge alla tesi opposta, se la bozza critica una ragione diversa da quella scritta dal giudice, se, in Cassazione, scambia un errore di diritto per una rivalutazione dei fatti o viceversa, o confonde inammissibilita' e rigetto. Per ogni bocciatura indica motivo, errore e passaggio degli atti. Le differenze di stile non contano. Chiudi con KO solo per un errore che cambia la risposta, una previsione, un importo o un termine, oppure per una fonte che non dice cio' che le e' attribuito. Il resto va in fondo sotto \"Suggerimenti\", con OK."
+      },
+      {
+        "id": "citazioni",
+        "tipo": "verdetto",
+        "agenti": [
+          "italian-citation-specialist"
+        ],
+        "guarda": [
+          "bozza"
+        ],
+        "dopo": [],
+        "file": "06-citazioni.md",
+        "fonti": true,
+        "mandato": "Giudichi solo le citazioni: la fonte esiste, e' vigente, dice cio' che la bozza le attribuisce. Previsioni, percentuali, strategia e argomenti mancanti spettano a un altro giudice: se noti qualcosa scrivilo sotto \"Suggerimenti\" e non incide sull'esito. Chiudi con KO solo se una fonte non esiste, non e' vigente o non dice cio' che le e' attribuito."
+      }
+    ]
+  },
+  "accusa": {
+    "quando": "L'utente e' un pubblico ministero o un procuratore generale",
+    "passi": [
+      {
+        "id": "controparte",
+        "tipo": "verdetto",
+        "agenti": [
+          "italian-legal-adversary"
+        ],
+        "guarda": [
+          "documento",
+          "bozza"
+        ],
+        "dopo": [],
+        "file": "04-contraddittorio.md",
+        "mandato": "Sei il giudice che riceve l'atto, non la difesa. Se e' una richiesta di misura, di archiviazione o di rinvio a giudizio verifica ogni presupposto di legge e la prova che lo sostiene. Se riguarda un'impugnazione: Per ogni motivo ricava dagli atti, prima di guardare la previsione della bozza, la domanda di diritto e la risposta che daresti tu da giudice. Poi confronta. Boccia se una previsione e' sbagliata o non regge alla tesi opposta, se la bozza critica una ragione diversa da quella scritta dal giudice, se, in Cassazione, scambia un errore di diritto per una rivalutazione dei fatti o viceversa, o confonde inammissibilita' e rigetto. Per ogni bocciatura indica motivo, errore e passaggio degli atti. Le differenze di stile non contano. Boccia anche se la richiesta tace un elemento a favore dell'indagato o un presupposto non provato. Chiudi con KO solo per un errore che cambia la risposta, una previsione, un importo o un termine, oppure per una fonte che non dice cio' che le e' attribuito. Il resto va in fondo sotto \"Suggerimenti\", con OK."
+      },
+      {
+        "id": "citazioni",
+        "tipo": "verdetto",
+        "agenti": [
+          "italian-citation-specialist"
+        ],
+        "guarda": [
+          "bozza"
+        ],
+        "dopo": [],
+        "file": "06-citazioni.md",
+        "fonti": true,
+        "mandato": "Giudichi solo le citazioni: la fonte esiste, e' vigente, dice cio' che la bozza le attribuisce. Previsioni, percentuali, strategia e argomenti mancanti spettano a un altro giudice: se noti qualcosa scrivilo sotto \"Suggerimenti\" e non incide sull'esito. Chiudi con KO solo se una fonte non esiste, non e' vigente o non dice cio' che le e' attribuito."
+      }
+    ]
+  },
+  "contenzioso": {
+    "quando": "Causa di merito da iniziare o da cui difendersi",
+    "passi": [
+      {
+        "id": "ricerca",
+        "tipo": "prodotto",
+        "agenti": [
+          "italian-legal-researcher"
+        ],
+        "guarda": [
+          "documento"
+        ],
+        "dopo": [],
+        "file": "02-ricerca.md",
+        "mandato": "Rispondi alle domande di diritto ricevute. Per ciascuna: la regola in una frase; la norma vigente aperta; le decisioni che hai letto, con il passaggio della Corte e i fatti che la rendono simile o diversa; le decisioni contrarie; se il punto e' davvero controverso. Se la domanda presuppone una risposta, riscrivila in forma neutra e dillo."
+      },
+      {
+        "id": "procedura",
+        "tipo": "prodotto",
+        "agenti": [
+          "procedure-specialist"
+        ],
+        "guarda": [
+          "documento"
+        ],
+        "dopo": [],
+        "file": "03-procedura.md",
+        "mandato": "Giudice competente, rito, condizioni di procedibilita', termini con data e calcolo, decadenze gia' maturate o vicine. Apri le norme. Niente stime di costo se non richieste."
+      },
+      {
+        "id": "controparte",
+        "tipo": "verdetto",
+        "agenti": [
+          "italian-legal-adversary"
+        ],
+        "guarda": [
+          "documento",
+          "bozza"
+        ],
+        "dopo": [
+          "ricerca"
+        ],
+        "file": "04-contraddittorio.md",
+        "mandato": "Sei il difensore avversario. Costruisci la difesa piu' forte sui fatti degli atti. Boccia se la bozza non la prevede o non la supera, o se tace una decadenza. Le differenze di stile non contano. Chiudi con KO solo per un errore che cambia la risposta, una previsione, un importo o un termine, oppure per una fonte che non dice cio' che le e' attribuito. Il resto va in fondo sotto \"Suggerimenti\", con OK."
+      },
+      {
+        "id": "citazioni",
+        "tipo": "verdetto",
+        "agenti": [
+          "italian-citation-specialist"
+        ],
+        "guarda": [
+          "bozza"
+        ],
+        "dopo": [
+          "ricerca"
+        ],
+        "file": "06-citazioni.md",
+        "fonti": true,
+        "mandato": "Giudichi solo le citazioni: la fonte esiste, e' vigente, dice cio' che la bozza le attribuisce. Previsioni, percentuali, strategia e argomenti mancanti spettano a un altro giudice: se noti qualcosa scrivilo sotto \"Suggerimenti\" e non incide sull'esito. Chiudi con KO solo se una fonte non esiste, non e' vigente o non dice cio' che le e' attribuito."
+      }
+    ]
+  },
+  "trattativa": {
+    "quando": "Proposta da valutare o a cui rispondere",
+    "passi": [
+      {
+        "id": "ricerca",
+        "tipo": "prodotto",
+        "agenti": [
+          "italian-legal-researcher"
+        ],
+        "guarda": [
+          "documento"
+        ],
+        "dopo": [],
+        "file": "02-ricerca.md",
+        "mandato": "Rispondi alle domande di diritto ricevute. Per ciascuna: la regola in una frase; la norma vigente aperta; le decisioni che hai letto, con il passaggio della Corte e i fatti che la rendono simile o diversa; le decisioni contrarie; se il punto e' davvero controverso. Se la domanda presuppone una risposta, riscrivila in forma neutra e dillo."
+      },
+      {
+        "id": "controparte",
+        "tipo": "verdetto",
+        "agenti": [
+          "italian-legal-adversary"
+        ],
+        "guarda": [
+          "documento",
+          "bozza"
+        ],
+        "dopo": [
+          "ricerca"
+        ],
+        "file": "04-contraddittorio.md",
+        "mandato": "Sei la controparte che riceve la risposta. Cerca ammissioni, soglie rivelate, concessioni gratuite, garanzie mancanti. Boccia se ne trovi. Le differenze di stile non contano. Chiudi con KO solo per un errore che cambia la risposta, una previsione, un importo o un termine, oppure per una fonte che non dice cio' che le e' attribuito. Il resto va in fondo sotto \"Suggerimenti\", con OK."
+      },
+      {
+        "id": "citazioni",
+        "tipo": "verdetto",
+        "agenti": [
+          "italian-citation-specialist"
+        ],
+        "guarda": [
+          "bozza"
+        ],
+        "dopo": [
+          "ricerca"
+        ],
+        "file": "06-citazioni.md",
+        "fonti": true,
+        "mandato": "Giudichi solo le citazioni: la fonte esiste, e' vigente, dice cio' che la bozza le attribuisce. Previsioni, percentuali, strategia e argomenti mancanti spettano a un altro giudice: se noti qualcosa scrivilo sotto \"Suggerimenti\" e non incide sull'esito. Chiudi con KO solo se una fonte non esiste, non e' vigente o non dice cio' che le e' attribuito."
+      }
+    ]
+  },
+  "controllo-ampio": {
+    "quando": "Molti documenti o piu' materie da controllare insieme",
+    "passi": [
+      {
+        "id": "ricerca",
+        "tipo": "prodotto",
+        "agenti": [
+          "italian-legal-researcher"
+        ],
+        "guarda": [
+          "documento"
+        ],
+        "dopo": [],
+        "file": "02-ricerca.md",
+        "mandato": "Rispondi alle domande di diritto ricevute. Per ciascuna: la regola in una frase; la norma vigente aperta; le decisioni che hai letto, con il passaggio della Corte e i fatti che la rendono simile o diversa; le decisioni contrarie; se il punto e' davvero controverso. Se la domanda presuppone una risposta, riscrivila in forma neutra e dillo."
+      },
+      {
+        "id": "controparte",
+        "tipo": "verdetto",
+        "agenti": [
+          "italian-legal-adversary"
+        ],
+        "guarda": [
+          "documento",
+          "bozza"
+        ],
+        "dopo": [
+          "ricerca"
+        ],
+        "file": "04-contraddittorio.md",
+        "mandato": "Cerca il rischio che la bozza non ha visto: documenti in contraddizione, scadenze che si sovrappongono, un rischio che ne attiva un altro. Boccia se ne manca uno serio. Le differenze di stile non contano. Chiudi con KO solo per un errore che cambia la risposta, una previsione, un importo o un termine, oppure per una fonte che non dice cio' che le e' attribuito. Il resto va in fondo sotto \"Suggerimenti\", con OK."
+      },
+      {
+        "id": "citazioni",
+        "tipo": "verdetto",
+        "agenti": [
+          "italian-citation-specialist"
+        ],
+        "guarda": [
+          "bozza"
+        ],
+        "dopo": [
+          "ricerca"
+        ],
+        "file": "06-citazioni.md",
+        "fonti": true,
+        "mandato": "Giudichi solo le citazioni: la fonte esiste, e' vigente, dice cio' che la bozza le attribuisce. Previsioni, percentuali, strategia e argomenti mancanti spettano a un altro giudice: se noti qualcosa scrivilo sotto \"Suggerimenti\" e non incide sull'esito. Chiudi con KO solo se una fonte non esiste, non e' vigente o non dice cio' che le e' attribuito."
+      }
+    ]
+  },
+  "ritocco": {
+    "quando": "Solo stile o forma di una bozza gia' consegnata, senza cambi di merito",
+    "ritocco": true,
+    "passi": []
+  }
+}

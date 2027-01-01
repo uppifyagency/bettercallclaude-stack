@@ -1,20 +1,21 @@
 {
-  "name": "bettercallclaude-italia-marketplace",
+  "name": "bettercallclaude-stack",
+  "description": "BetterCallClaude Stack: unofficial fork of BetterCallClaude Italia, a legal plugin for Italian law.",
   "owner": {
-    "name": "Federico Cesconi",
-    "email": "info@bettercallclaude.ch"
+    "name": "uppifyagency",
+    "url": "https://github.com/uppifyagency"
   },
   "plugins": [
     {
       "name": "bettercallclaude-italia",
-      "description": "Italian Legal Intelligence -- Cassazione precedent research, case strategy, legal drafting, and citation verification across all 20 Italian regions with attorney-client privilege (segreto professionale) detection assistance.",
-      "version": "2.6.0",
+      "description": "Unofficial fork of BetterCallClaude Italia by Federico Cesconi: one entry point, 14 playbooks, enforced review steps, Cassazione full-text search and local deadline calculation.",
+      "version": "3.0.0",
       "source": "./bettercallclaude_italia",
       "author": {
-        "name": "Federico Cesconi"
+        "name": "uppifyagency"
       },
-      "homepage": "https://github.com/fedec65/bettercallclaude_italia",
-      "repository": "https://github.com/fedec65/bettercallclaude_italia",
+      "homepage": "https://github.com/uppifyagency/bettercallclaude-stack",
+      "repository": "https://github.com/uppifyagency/bettercallclaude-stack",
       "license": "AGPL-3.0",
       "category": "legal"
     }

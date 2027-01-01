@@ -20,9 +20,6 @@ jobs:
       - name: Validate plugin manifests
         run: node scripts/validate-plugin.js
 
-      - name: Validate privacy hook
-        run: node bettercallclaude_italia/scripts/privacy-check.test.js
-
       - name: Run test suites
         run: npm test
 

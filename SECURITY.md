@@ -4,15 +4,15 @@
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 1.0.x   | :white_check_mark: |
+| 3.0.x   | :white_check_mark: |
 
 ## Reporting a Vulnerability
 
 If you discover a security vulnerability in BetterCallClaude Italia, please report it responsibly.
 
-**Email:** info@bettercallclaude.ch
+Use GitHub private vulnerability reporting: [report a vulnerability](https://github.com/uppifyagency/bettercallclaude-stack/security/advisories/new).
 
-**Subject:** `[SECURITY] BetterCallClaude Italia — vulnerability report`
+This is an unofficial fork. Problems that also exist in the original project, or in its remote MCP servers, should be reported to [the original repository](https://github.com/fedec65/bettercallclaude_italia).
 
 Please include:
 - Description of the vulnerability

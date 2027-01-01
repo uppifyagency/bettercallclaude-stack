@@ -9,9 +9,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/fedec65/bettercallclaude_italia"
+    "url": "https://github.com/uppifyagency/bettercallclaude-stack"
   },
-  "author": "Federico Cesconi",
+  "author": "uppifyagency",
+  "contributors": ["Federico Cesconi (progetto originale BetterCallClaude Italia)"],
   "license": "AGPL-3.0",
   "engines": {
     "node": ">=20.0.0"

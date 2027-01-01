@@ -1,71 +1,106 @@
-[![Version](https://img.shields.io/badge/version-2.6.0-blue)](https://github.com/fedec65/bettercallclaude_italia/releases)
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/stack/copertina-scuro-fermo.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/stack/copertina-chiaro-fermo.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/stack/copertina-scuro.svg">
+  <img src="docs/stack/copertina-chiaro.svg" alt="BetterCallClaude Stack: racconti il problema, il plugin sceglie il percorso, fa lavorare gli esperti e controlla le fonti" width="100%">
+</picture>
+
+[![Version](https://img.shields.io/badge/version-3.0.0-blue)](CHANGELOG.md)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-green)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Cowork%20Desktop-orange)](https://claude.ai)
-[![Buy Me a Coffee](https://img.shields.io/badge/support-Buy%20Me%20a%20Coffee-yellow)](https://buymeacoffee.com/federicocesconi)
 
-<p align="center">
-  <img src="bettercallclaude_italia/docs/images/logo.png" alt="Meglio Chiamare Claude" width="400">
-</p>
+Plugin di diritto italiano per Claude Code e Claude Cowork. È una **versione derivata e non ufficiale** di [BetterCallClaude Italia](https://github.com/fedec65/bettercallclaude_italia) di Federico Cesconi: agenti, comandi e server sono i suoi, l'architettura descritta qui l'ho costruita io.
 
-<p align="center"><strong>Marketplace — BetterCallClaude Italia</strong></p>
+> [!WARNING]
+> **Nessun filtro controlla che cosa esce dal tuo computer.** Il progetto originale ha un controllo privacy automatico, qui è stato tolto. Le istruzioni dicono a Claude di inviare all'esterno solo termini giuridici generici, ma nulla lo impone. Se lavori su dati coperti da segreto professionale e vuoi quel controllo, usa [l'originale](https://github.com/fedec65/bettercallclaude_italia).
 
-Marketplace per l'installazione del plugin **BetterCallClaude Italia** su Cowork Desktop.
+## Che cosa cambia
 
-Il plugin offre intelligenza legale italiana — ricerca sui precedenti della Cassazione, strategia di causa, redazione legale, verifica delle citazioni e flussi di lavoro personalizzati in tutte le 20 regioni italiane, con protezione integrata del segreto professionale (Art. 622 CP + L. 247/2012).
+### Un ingresso solo
 
-**22 agenti · 31 comandi · 19 skill · Server MCP: 10 (9 remoti + wrapper ollama locale opzionale)**
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/stack/ingresso-scuro-fermo.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/stack/ingresso-chiaro-fermo.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/stack/ingresso-scuro.svg">
+  <img src="docs/stack/ingresso-chiaro.svg" alt="Scrivi "posso firmare questo accordo?", il plugin capisce che è lavoro legale e sceglie il playbook prima-della-firma" width="100%">
+</picture>
 
----
+A ogni messaggio Claude valuta se è lavoro legale. Se lo è, entra in `modo-avvocato` e prende uno dei 14 playbook: parere, impugnazione, accusa, contenzioso, trattativa, termini e altri. Si può spegnere con l'impostazione `regia`.
 
-## Novità della v2.6.0
+### Si consegna solo dopo i controlli
 
-- **Ricerca web su portali protetti da login** — nuova skill `legal-web-research`, agente `web-research-specialist` e comando `/bettercallclaude-italia:ricerca-web <sito> <domanda>`. La ricerca avviene nel browser dell'utente, con login **manuale**: il plugin non legge, digita o conserva credenziali. Gate di privacy (strict/balanced/cloud) e allow-list dei siti nel playbook locale.
-- **`italgiure-browser` resta il riferimento per l'area riservata ItalGiure** (limiti più stretti: 3-5 interrogazioni per sessione, risultati non salvati); la nuova skill vi rimanda e copre gli altri portali.
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/stack/motore-scuro-fermo.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/stack/motore-chiaro-fermo.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/stack/motore-scuro.svg">
+  <img src="docs/stack/motore-chiaro.svg" alt="Bozza, lettura della controparte, controllo delle citazioni, consegna" width="100%">
+</picture>
 
-## Novità della v2.5.0
+Nei playbook che consegnano un testo, un motore registra chi ha controllato e su quale versione. I passi cambiano da un playbook all'altro: la ricerca, per esempio, è imposta nel parere ma non nell'impugnazione. I due controlli finali ci sono sempre: un esperto legge la bozza come la controparte, un altro verifica le citazioni. Dopo due versioni bocciate il testo esce lo stesso, con le riserve scritte nelle prime righe.
 
-- **La ricerca di legittimità riparte** — il server MCP non raggiunge `italgiure.giustizia.it` dal proprio IP di datacenter (la connessione viene scartata a livello TCP, con o senza cookie): la ricerca Cassazione ora gira dal computer dell'utente, con la nuova skill **italgiure-search** che interroga l'indice pubblico SentenzeWeb con `curl` e restituisce la stessa forma di `cassazione_search_massime`. La rete passa da `curl` perché l'hook privacy intercetta `curl` ma non un `node script.js` con HTTP.
-- **Nuova skill `italgiure-browser`** per l'area riservata (massime complete, Rv., conformi e difformi) dalla sessione già autenticata del browser, in modalità presidiata: 3-5 interrogazioni per sessione, nessuno scaricamento di massa, risultati non salvati. Non chiede mai credenziali.
-- **`userConfig.fonti_esterne`** — l'utente può dichiarare le banche dati giuridiche in abbonamento (es. buddalaw, simpliciter): vengono interrogate in parallelo ai server MCP e ogni pronuncia viene etichettata con la provenienza; una fonte non disponibile in sessione non viene dichiarata consultata.
-- **Istruzioni del cookie riscritte** — il plugin non chiede più di copiare cookie: quelli dell'area riservata sono HttpOnly e si leggono dalla scheda Network, non dalla Console. Per la ricerca per parole con `italgiure-search` non serve autenticazione; l'area riservata (massime complete, Rv., conformi e difformi) richiede invece un login attivo, che l'avvocato fa a mano nel proprio browser e che la skill `italgiure-browser` presidia.
-- **Strumenti e ricerca normativa corretti** — 7 riferimenti a tool inesistenti nelle skill (`get_article`, `get_decision`, `format_citation`, `parse_citation`, `find_leading_cases`) sono stati sostituiti con i nomi reali, e per gli atti nominati la ricerca usa `normattiva_search_advanced` con `denominazioneAtto`/`titoloRicerca` e `vigenza` (prima tornavano gli ultimi decreti in Gazzetta, mentre `normattiva_search` resta per le query di testo libero); infine il link morto nella tabella Reduced Mode è stato corretto.
-- **Due checker in CI** — `check-tool-names.js` valida anche i nomi di tool citati nella prosa delle skill (era cieco proprio dove si erano infiltrati) e `check-cassazione-narrative.js` impedisce che la descrizione del canale Cassazione torni a promettere una ricerca che il server non fa.
+### I testi integrali della Cassazione
 
-## Novità della v2.4.0
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/stack/cassazione-scuro-fermo.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/stack/cassazione-chiaro-fermo.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/stack/cassazione-scuro.svg">
+  <img src="docs/stack/cassazione-chiaro.svg" alt="Cerca nel testo integrale dal 2022, apre la motivazione e confronta la citazione" width="100%">
+</picture>
 
-- **Gate ollama locale opzionale** — il plugin ora include il wrapper locale `mllama` (wrapper MCP STDIO con 5 tool: `ollama_check_status`, `ollama_generate`, `ollama_chat`, `ollama_classify_privacy` offline, `ollama_list_models`); la presenza o assenza del daemon è una scelta dell'avvocato — se non installi Ollama, il wrapper resta esente dall'hook privacy ma i tool restituiscono errore di connessione, il plugin continua a funzionare con i 9 server remoti. Classificatore offline portato dai pattern dell'hook privacy (Art. 622 CP, L. 247/2012, CDF Art. 13 + 28, Art. 200/103 CPP). I tool `mcp__ollama__*` sono sempre esenti in tutte le modalità.
-- **`/doctor` riconosce Ollama** — nuovo step opzionale (non-bloccante): prova `ollama_check_status` e riporta "online (N modelli)" oppure "non attivo — avvia `ollama serve`"; non entra nel conteggio 8/9 dei server remoti.
+La ricerca legge le motivazioni delle decisioni depositate dal 2022, dal tuo computer. Trova anche le decisioni con numero sotto 10000, che prima sembravano inesistenti.
 
-## Novità della v2.3.0
+### Le scadenze in locale
 
-- **Agenti operativi su ogni installazione** — le whitelist `tools:` di tutti i 68 file (21 agenti, 30 comandi, 17 skill) ora includono ogni tool MCP sotto **entrambe** le convenzioni di denominazione (`mcp__plugin_bettercallclaude-italia_<server>__<tool>` e `mcp__<server>__<tool>`): sulle installazioni Cowork che registrano i connettori senza prefisso plugin, gli agenti prima fallivano ogni chiamata ai database legali ("No such tool available").
-- **I panel del briefing girano davvero** — `/briefing` ora possiede il dispatch del panel via `Task` nella sessione top-level (dove funziona su ogni host); il coordinatore diventa un planner puro (classificazione + roster in Fase A, piano in Fase D). Prima il dispatch annidato degradava silenziosamente in modalità single-agente.
-- **`/doctor` rileva la route agent** — nuovo Passo 3: dispatcha lo specialista citazioni via `Task` per una chiamata one-shot a `legal-citations-ita_validate`; se la route agent è rotta lo dice chiaramente invece di riportare tutto verde.
-- **Guard CI di parity** — nuovo `scripts/check-tool-names.js` + step CI: ogni voce MCP nei frontmatter deve esistere in entrambe le convenzioni, perché questa classe di regressione non torni in silenzio.
----
+<picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/stack/termini-scuro-fermo.svg">
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/stack/termini-chiaro-fermo.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/stack/termini-scuro.svg">
+  <img src="docs/stack/termini-chiaro.svg" alt="Trenta giorni dal 10 luglio 2026 nel rito penale, con agosto sospeso" width="100%">
+</picture>
+
+Sospensione feriale, festivi, sabato e termini a ritroso, con ogni passaggio stampato. Non considera patroni, rinvii eccezionali e discipline speciali.
+
+## Come va davvero
+
+È una versione sperimentale. L'ho provata su 4 decisioni vere della Cassazione, una corsa per caso:
+
+| Sugli stessi 4 casi | Originale | Stack 3.0 |
+|---|---|---|
+| Costo medio | circa 1,9 $ | 5,45 $ |
+| Tempo medio | 3,4 minuti | 17 minuti |
+| Casi finiti senza un parere consegnato | 1 | 2 |
+
+Il caso non finito dell'originale si è fermato dopo 21 secondi e ne abbassa le medie. I due dello Stack sono rimasti in attesa dell'utente: dopo quella prova ho aggiunto la consegna con riserve.
+
+- **Qualità dei pareri: non ho prove che sia migliore.** Sui 7 casi confrontabili la prima versione dello Stack ha indovinato l'esito quanto l'originale. Con 4 casi la versione attuale non dimostra nulla.
+- **Avvio automatico:** 23 messaggi legali e 7 non legali, provati due volte ciascuno. È partito su tutti i legali e su nessuno degli altri.
+- **Due playbook su 14 provati per intero** su casi veri: `impugnazione` e `accusa`. Degli altri ho solo i test automatici e, tranne `ritocco`, la prova di scelta automatica.
+- **Mai provata dal vivo:** la regola che consegna con riserve dopo due bocciature. Ha solo i test automatici.
 
 ## Installazione
 
-1. In Cowork, clicca **Personalizza** > **Sfoglia plugin** > **Personali** > **+** > **Aggiungi marketplace da GitHub**
-2. Inserisci `fedec65/bettercallclaude_italia` e clicca **Sincronizza**
-3. Clicca **Installa** sulla scheda BetterCallClaude Italia
+Ha lo stesso nome interno del plugin originale: se lo hai già, disinstallalo prima.
 
-I server MCP si connettono automaticamente via HTTP. Nessuna configurazione manuale richiesta per i server remoti.
+**Claude Code**
 
-> **[QUI L'INSTALLAZIONE PASSO PER PASSO](bettercallclaude_italia/docs/INSTALLAZIONE.md)** -- Guida illustrata con screenshot per ogni passaggio.
+```text
+/plugin marketplace add uppifyagency/bettercallclaude-stack
+/plugin install bettercallclaude-italia@bettercallclaude-stack
+```
 
----
+**Claude Cowork:** Personalizza > Sfoglia plugin > Personali > **+** > Aggiungi marketplace da GitHub, poi `uppifyagency/bettercallclaude-stack`. C'è anche la [guida con le schermate](bettercallclaude_italia/docs/INSTALLAZIONE.md).
+
+Poi scrivi normalmente, per esempio: "Mi è arrivato questo decreto ingiuntivo, quanto tempo ho?". Per chiamarlo a mano: `/bettercallclaude-italia:modo-avvocato`.
+
+## Da sapere
+
+- **Pratica aperta:** finché una pratica è aperta, il motore vale per tutto il progetto. Può fermare agenti generici e chiederti di finire anche se parli d'altro. Per chiuderla scrivi `/bettercallclaude-italia:regia-abbandona`.
+- **Server:** nove server di ricerca sono quelli remoti del progetto originale (`mcp-italia.bettercallclaude.ch`). Non li gestisco io.
+- **Revisione:** il plugin prepara il lavoro, non sostituisce un avvocato. Serve la sua revisione prima di firmare o depositare.
 
 ## Documentazione
 
-📖 [README completo del plugin](bettercallclaude_italia/README.md)
+[README completo del plugin](bettercallclaude_italia/README.md) · [Cronologia delle versioni](CHANGELOG.md) · [Contribuire](CONTRIBUTING.md) · [Sicurezza](SECURITY.md)
 
-🔐 [Come accedere al server della Cassazione?](bettercallclaude_italia/docs/cassazione-cookie.md)
+## Licenza e crediti
 
----
-
-## Licenza
-
-[AGPL-3.0](LICENSE)
-
-[Supporta il progetto](https://buymeacoffee.com/federicocesconi)
+[AGPL-3.0](LICENSE), come l'originale. Progetto originale di Federico Cesconi: [repository](https://github.com/fedec65/bettercallclaude_italia), [sostieni il suo lavoro](https://buymeacoffee.com/federicocesconi). Modifiche di uppifyagency da dicembre 2026, elencate nel [CHANGELOG](CHANGELOG.md).

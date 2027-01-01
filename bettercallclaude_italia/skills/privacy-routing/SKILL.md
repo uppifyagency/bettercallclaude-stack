@@ -112,7 +112,7 @@ Prima di inviare qualsiasi contenuto a un servizio cloud, rimuovi o sostituisci:
 
 ## Fallback Cowork (Difesa in Profondita)
 
-Quando l'hook `PreToolUse` non e attivo (es. in ambienti che non supportano hook o quando il file `hooks/privacy-check.js` non e caricato), applica queste regole a livello skill:
+Il plugin non ha un controllo automatico: quando questa skill e attiva applica queste regole.
 
 1. **Prima di ogni chiamata tool** che trasmette contenuto a server cloud, scansiona il contenuto per pattern forti e deboli (tabelle sopra).
 2. **Se trovati pattern forti** (livello PRIVILEGIATO): avvisa l'utente in chat e chiedi conferma esplicita prima di procedere.
@@ -120,12 +120,10 @@ Quando l'hook `PreToolUse` non e attivo (es. in ambienti che non supportano hook
 4. **I tool locali sono sempre esenti**: se configuri un server MCP locale (es. Ollama su `localhost:11434`), i suoi tool (`mcp__ollama__*`) non trasmettono dati all'esterno e sono sempre esenti.
 5. **Se non riesci a determinare** se un tool trasmette contenuto esternamente, trattalo come cloud e applica le regole di routing.
 
-Questo garantisce un livello base di protezione anche senza l'hook attivo.
 
 ## Limitazioni Note
 
 - **Elusione keyword**: il rilevamento è basato su pattern regex e non cattura concatenazioni senza spazi (`segretoprofessionale`), varianti accentate (`segrèto`), contenuto in altre lingue (DE/FR), encoding base64, né contenuto privilegiato senza marcatori espliciti. Il modello di minaccia principale è la fuga accidentale, non l'attaccante determinato.
-- **Bash file content**: l'hook analizza i path referenziati nei comandi Bash ma non legge il contenuto dei file. La protezione completa contro esfiltrazione via shell richiede la modalità `strict`.
 
 ## Disclaimer Professionale
 

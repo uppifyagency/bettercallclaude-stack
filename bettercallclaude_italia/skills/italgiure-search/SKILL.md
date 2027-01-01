@@ -59,6 +59,22 @@ BetterCallClaude**. Il termine di ricerca va diretto al Ministero della Giustizi
 Per l'**area riservata** (massime complete, Rv., conformi e difformi) usa
 `italgiure-browser`. Per la **legislazione** usa `italian-legal-research`.
 
+## Via breve: cercare nel testo integrale e leggere la decisione
+
+L'indice contiene il testo integrale delle decisioni depositate dal 2022. Usa questo comando; la procedura a passi piu' sotto serve solo se non funziona.
+
+```bash
+C="${CLAUDE_PLUGIN_ROOT}/skills/italgiure-search/scripts/cassazione.sh"
+sh "$C" cerca '"arricchimento senza causa" sussidiarietà' --materia civile   # opzioni: --anno 2025 --sezione U --tipo sentenza
+sh "$C" leggi 3734/2024 --materia penale                                    # motivazione e dispositivo; --tutto per il testo intero
+```
+
+- `cerca` ordina per pertinenza e mostra i passaggi. Tutti i termini devono comparire: parti con 2 o 3 espressioni, poi restringi. Metti fra virgolette le locuzioni.
+- Un passaggio puo' riportare la tesi di una parte o del giudice di merito. **Prima di citare una decisione leggila** con `leggi` e verifica che il principio sia della Corte.
+- In penale l'anno e' quello di deposito: `n. 3734 del 23/11/2023, dep. 2024` si legge come `3734/2024`. Se conosci solo la data di udienza passa quella: `leggi 'n. 3734 del 23/11/2023'`. Controlla sempre che la decisione aperta sia quella che cercavi.
+- Una decisione anteriore al 2022 non e' nell'indice. Cercane il numero dentro il testo delle decisioni recenti che la richiamano, e di' che la conosci attraverso quelle.
+- Cerca solo concetti giuridici: mai nomi, importi o testi della pratica.
+
 ## Procedura
 
 ### Passo 0 — Individua lo script
@@ -130,7 +146,7 @@ una decisione con lo stesso numero e l'anno giusto, cioè un falso positivo.
 
 ```bash
 node <SCRIPT> build --query "Cass. n. 577/2008"
-# numdec:"577" AND anno:"2008"
+# numdec:"00577" AND anno:"2008"
 ```
 
 Verifica che la query costruita contenga `numdec:` e `anno:`: se è testo
@@ -169,7 +185,7 @@ presentare un'altra decisione al suo posto.
 Q=$(node <SCRIPT> build --query "TERMINE DI RICERCA" --materia civile)
 
 CODICE=0
-BODY=$(curl -sS -k --fail-with-body -m 30 -X POST \
+BODY=$(curl -sS --fail-with-body -m 30 -X POST \
   "https://www.italgiure.giustizia.it/sncass/isapi/hc.dll/sn.solr/sn-collection/select?app.query" \
   -H "Content-Type: application/x-www-form-urlencoded" \
   --data-urlencode "q=$Q" \
@@ -191,18 +207,12 @@ Note sulla invocazione:
   e non va riportata come `totale: 0`. Non eseguire il blocco con `set -e`: la
   shell si interromperebbe prima che tu legga il codice e il corpo della
   risposta.
-- `-k`: l'host presenta una catena di certificazione non standard e la CA non è
-  ottenibile, quindi il flag resta: toglierlo romperebbe l'unico canale
-  funzionante. Il server MCP fa lo stesso (`rejectUnauthorized: false`).
-  **Limite di fiducia**: la connessione non è autenticata crittograficamente,
-  i termini di ricerca viaggiano in chiaro verso l'host e la risposta non è
-  verificata. Per ricerche che decidono una controversia usa la modalità
-  browser (`italgiure-browser`), che usa la catena TLS del browser.
+- **Certificato verificato**: il comando non usa `-k`. Se `curl` esce con codice
+  60, la catena di certificazione non è riconosciuta da questo computer: la
+  ricerca è fallita, usa la modalità browser (`italgiure-browser`). Non
+  aggiungere `-k`: la risposta non sarebbe più verificata.
 - `-m 30`: timeout esplicito. Se la `curl` esce con codice 28, l'IP corrente
   non è ammesso: vedi «Se la ricerca fallisce».
-- `curl` e non `node script.js`: l'hook privacy del plugin intercetta `curl` e i
-  comandi di rete, e lascia passare i file locali. Usando `curl` la ricerca resta
-  dentro il perimetro di controllo del segreto professionale.
 - `q=$Q`: la query passa **sempre** tramite la variabile di shell, mai incollata
   come testo dentro le virgolette. Incollata letteralmente, la shell elimina le
   virgolette interne (`kind:"snciv"` diventerebbe `kind:snciv`) e gli escape

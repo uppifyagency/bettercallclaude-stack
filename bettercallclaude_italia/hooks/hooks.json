@@ -1,13 +1,68 @@
 {
-  "description": "Rilevamento segreto professionale per la pratica legale italiana. Di default scansiona solo le chiamate in uscita di rete (WebFetch, comandi Bash di rete, input tool MCP); Write/Edit/MultiEdit locali sono esclusi (riattivabili con userConfig scan_local_writes). Pattern forti: DENY in strict, ASK in balanced/cloud. Pattern deboli e riferimenti normativi con contesto cliente/causa: DENY in strict, ASK in balanced, ignorati in cloud. Cartelle esenti configurabili via userConfig privacy_exempt_paths.",
+  "description": "Regia: con una pratica aperta impone i passi del percorso; senza pratica aperta ricorda soltanto da dove si entra (userConfig regia). Non chiede conferme.",
   "hooks": {
     "PreToolUse": [
       {
-        "matcher": "Write|Edit|MultiEdit|WebFetch|Bash|mcp__.*",
+        "matcher": "Agent|Task|Write|Edit|MultiEdit|NotebookEdit|Bash",
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/privacy-check.js\"",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/regia.js\" hook",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/regia.js\" hook",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/regia.js\" hook",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/regia.js\" hook",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/regia.js\" hook",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/regia.js\" hook",
             "timeout": 15
           }
         ]

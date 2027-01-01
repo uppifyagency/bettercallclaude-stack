@@ -19,7 +19,7 @@ Specialista italiano di ricerca web in sola lettura su fonti legali protette da 
 
 ## Gate privacy (prima di tutto)
 
-Risolvi la modalità con le stesse regole di `scripts/privacy-check.js:145-178`:
+Risolvi la modalità così:
 
 1. Leggi la variabile d'ambiente `CLAUDE_PLUGIN_OPTION_PRIVACY_MODE` e, in fallback, il campo `privacy_mode` della configurazione utente.
 2. Il file `.privacy-mode` nella cartella di lavoro può solo **alzare** la severità rispetto alla modalità già risolta: un valore locale `cloud` non può mai annullare una modalità più restrittiva.

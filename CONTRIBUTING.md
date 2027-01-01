@@ -53,7 +53,6 @@ This checks:
 - `marketplace.json` schema validity
 - `plugin.json` schema validity
 - `.mcp.json` MCP server configuration
-- Privacy hook script syntax
 
 ## Code of Conduct
 
@@ -61,4 +60,4 @@ Be respectful. Legal practice is a serious domain — contributions should maint
 
 ## Questions?
 
-Open an issue or email info@bettercallclaude.ch.
+Open an issue on [this repository](https://github.com/uppifyagency/bettercallclaude-stack/issues). This is an unofficial fork: please do not contact the original author about it.

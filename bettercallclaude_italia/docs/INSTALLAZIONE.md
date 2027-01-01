@@ -29,7 +29,7 @@ Clicca il pulsante **+** accanto a "Personal plugins", poi seleziona **Create pl
 
 ## Passo 3: Sincronizza il Repository
 
-Inserisci `fedec65/bettercallclaude_italia` nel campo URL e clicca **Sync**.
+Inserisci `uppifyagency/bettercallclaude-stack` nel campo URL e clicca **Sync**.
 
 ![Passo 3 - Sync](images/installazione/03-sync.png)
 
@@ -113,7 +113,7 @@ Per attivarlo:
 
 Modelli consigliati: `llama3` (uso generale), `qwen2.5` (bilingue IT/EN), `mixtral` (drafting lungo), `nomic-embed-text` (embedding).
 
-I 5 tool (`ollama_check_status`, `ollama_generate`, `ollama_chat`, `ollama_classify_privacy`, `ollama_list_models`) sono sempre esenti dall'hook privacy in ogni modalità; `ollama_classify_privacy` funziona anche senza daemon (classificazione offline con gli stessi pattern dell'hook). L'host si configura con la variabile d'ambiente `OLLAMA_HOST` (default `http://localhost:11434`).
+I 5 tool (`ollama_check_status`, `ollama_generate`, `ollama_chat`, `ollama_classify_privacy`, `ollama_list_models`) elaborano i dati in locale; `ollama_classify_privacy` funziona anche senza daemon (classificazione offline). L'host si configura con la variabile d'ambiente `OLLAMA_HOST` (default `http://localhost:11434`).
 
 **Host remoto**: l'esenzione privacy vale perché l'elaborazione resta locale. Se `OLLAMA_HOST` punta a un host non-loopback (es. un server Ollama sulla LAN dello studio), il wrapper rifiuta di partire a meno di consenso esplicito: imposta `OLLAMA_ALLOW_REMOTE=1`. Senza questa variabile, un host remoto viene trattato come errore di configurazione — il contenuto privilegiato non deve lasciare la macchina per inadempienza.
 
@@ -154,7 +154,7 @@ La ricerca web richiede un connettore browser fornito dall'host (Claude Code, Co
 
 | Problema | Soluzione |
 |----------|-----------|
-| "Marketplace sync failed" | Verifica di aver inserito correttamente `fedec65/bettercallclaude_italia` |
+| "Marketplace sync failed" | Verifica di aver inserito correttamente `uppifyagency/bettercallclaude-stack` |
 | I connectors non rispondono | Controlla la connessione internet. I server sono su `mcp-italia.bettercallclaude.ch` |
 | `/doctor` segna tutti i server (0/9) come "non connesso" | Vedi sezione sotto — quasi sempre e l'ambiente sbagliato, non un guasto |
 | Comandi non riconosciuti | Assicurati che il plugin sia attivo (toggle blu nella pagina del plugin) |
@@ -173,7 +173,7 @@ Se `/doctor` segnala **tutti** i server come non connessi, il problema quasi mai
 
 ## Comandi Disponibili
 
-Dopo l'installazione, puoi usare tutti i 31 comandi italiani. Digita `/bettercallclaude-italia:aiuto` per la lista completa.
+Dopo l'installazione, puoi usare tutti i 32 comandi italiani. Digita `/bettercallclaude-italia:aiuto` per la lista completa.
 
 ---
 

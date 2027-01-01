@@ -13,7 +13,15 @@ tools:
 
 Sei invocato tramite `/bettercallclaude-italia:aiuto`. Mostra il riferimento completo dei comandi.
 
-## Comandi (31)
+## Da dove si parte
+
+Basta descrivere il problema: la skill `modo-avvocato` capisce di che pratica si tratta, sceglie il playbook, fa lavorare gli esperti e consegna dopo contraddittorio e verifica delle fonti. Per chiamarla a mano: `/bettercallclaude-italia:modo-avvocato <che cosa serve>`.
+
+Playbook: domanda, parere, impugnazione, accusa, contenzioso, documento-ricevuto, redazione, trattativa, prima-della-firma, controllo-ampio, termini, ritocco, pratica-grande, pausa-ripresa.
+
+I comandi qui sotto servono per chiedere un singolo passo.
+
+## Comandi (32)
 
 | Comando | Descrizione |
 |---------|-------------|
@@ -42,10 +50,11 @@ Sei invocato tramite `/bettercallclaude-italia:aiuto`. Mostra il riferimento com
 | `/bettercallclaude-italia:triage-nda` | Triage NDA: classifica GREEN/YELLOW/RED secondo diritto italiano |
 | `/bettercallclaude-italia:cronologia-legale` | Cronologia legale documentata da atti di causa |
 | `/bettercallclaude-italia:riassumi` | Consolida output delle pipeline multi-agente |
+| `/bettercallclaude-italia:regia-accetta` | Accetta le riserve sulla versione mostrata. Vale solo se lo scrive l'utente |
+| `/bettercallclaude-italia:regia-abbandona` | Chiude una pratica senza consegna. Vale solo se lo scrive l'utente |
 | `/bettercallclaude-italia:start` | Onboarding — verifica MCP, guida playbook, esempi d'uso |
 | `/bettercallclaude-italia:doctor` | Diagnostica server MCP con guida contestuale |
 | `/bettercallclaude-italia:configurazione` | Alias per /start (deprecato) |
-| `/bettercallclaude-italia:privacy` | Visualizza e cambia la modalita privacy del segreto professionale |
 | `/bettercallclaude-italia:versione` | Visualizza versione plugin e stato sistema |
 | `/bettercallclaude-italia:aiuto` | Mostra questo aiuto |
 
@@ -76,13 +85,14 @@ Sei invocato tramite `/bettercallclaude-italia:aiuto`. Mostra il riferimento com
 | advocate | Costruisce caso pro-posizione |
 | adversary | Sfida posizioni giuridiche |
 
-## Skill (19)
+## Skill (21)
 
 | Skill | Scopo |
 |-------|---------|
+| modo-avvocato | Ingresso unico: sceglie il playbook e guida la pratica fino alla consegna |
 | italian-legal-research | Ricerca precedenti Cassazione + routing giurisdizionale |
 | legal-web-research | Ricerca in sola lettura su portali legali protetti da login |
-| italgiure-search | Ricerca nell'indice pubblico ItalGiure (massime Cassazione) |
+| italgiure-search | Cerca nel testo integrale delle decisioni della Cassazione dal 2022 e le legge |
 | italgiure-browser | Interrogazione area riservata ItalGiure dal browser autenticato |
 | italian-legal-translation | Traduzione giuridica IT/EN |
 | italian-legal-drafting | Redazione documenti + integrazione playbook |
@@ -155,18 +165,9 @@ Sei invocato tramite `/bettercallclaude-italia:aiuto`. Mostra il riferimento com
 
 ## Privacy
 
-BetterCallClaude Italia include un hook PreToolUse di assistenza al rilevamento del segreto professionale (Art. 622 CP, L. 247/2012, CDF Art. 13). L'hook scansiona le chiamate tool in uscita (Write, Edit, MultiEdit, WebFetch, Bash e tutti i tool MCP) per indicatori di privilegio in italiano e inglese. I tool locali (`mcp__ollama__*`, wrapper incluso nel plugin) sono esclusi perche non trasmettono dati all'esterno.
+Il plugin non controlla automaticamente ciò che esce dal computer e non chiede conferme. La regola sta nelle istruzioni: all'esterno vanno solo termini giuridici generici, mai nomi, codici, importi o testi della pratica. Per elaborare contenuto riservato in locale c'è il wrapper `ollama` (avvia `ollama serve`).
 
-| Modalita | Pattern forti | Pattern deboli+contesto | Tool locali |
-|------|--------------|------------------------|--------|
-| `strict` | **Bloccato** (deny) | **Bloccato** (deny) | Sempre permesso |
-|          | Contenuto non privilegiato passa (server MCP cloud usabili) | | |
-| `balanced` | **Conferma richiesta** (ask) | **Conferma richiesta** (ask) | Sempre permesso |
-| `cloud` | **Conferma richiesta** (ask) | Permesso senza prompt | Sempre permesso |
-
-La modalita si configura con `/bettercallclaude-italia:privacy strict|balanced|cloud` (default: `balanced`). In modalita `strict`, il contenuto privilegiato e bloccato ma le chiamate senza pattern privilegiati passano normalmente (i server MCP cloud restano usabili per la ricerca). Per elaborare contenuto privilegiato in sicurezza, avvia Ollama (`ollama serve`): i tool del wrapper `ollama` incluso nel plugin sono sempre esenti dall'hook; senza daemon restituiscono un errore di connessione ma il plugin continua a funzionare sui 9 server remoti.
-
-> **Nota**: L'hook privacy e una tecnologia assistiva e non garantisce la conformita all'Art. 622 CP o alla L. 247/2012 / CDF Art. 13. Gli avvocati restano professionalmente responsabili della protezione della confidenzialita del cliente.
+L'avvocato resta responsabile del segreto professionale (art. 622 c.p., L. 247/2012, art. 13 CDF).
 
 ## Disclaimer Professionale
 

@@ -93,28 +93,28 @@ console.log('ricerca per estremi (citazione)');
 t('la citazione con numero e anno diventa una query per estremi', () => {
   assert.strictEqual(
     buildSolrQuery({ query: 'Cass. n. 577/2008' }),
-    'numdec:"577" AND anno:"2008"'
+    'numdec:"00577" AND anno:"2008"'
   );
 });
 
 t('la citazione nella forma «n. numero del anno» diventa una query per estremi', () => {
   assert.strictEqual(
     buildSolrQuery({ query: 'n. 577 del 2008' }),
-    'numdec:"577" AND anno:"2008"'
+    'numdec:"00577" AND anno:"2008"'
   );
 });
 
 t('la citazione nella forma «n° numero/anno» diventa una query per estremi', () => {
   assert.strictEqual(
     buildSolrQuery({ query: 'Cass. n° 577/2008' }),
-    'numdec:"577" AND anno:"2008"'
+    'numdec:"00577" AND anno:"2008"'
   );
 });
 
 t('la citazione senza prefisso diventa una query per estremi', () => {
   assert.strictEqual(
     buildSolrQuery({ query: '577/2008' }),
-    'numdec:"577" AND anno:"2008"'
+    'numdec:"00577" AND anno:"2008"'
   );
 });
 
@@ -183,21 +183,21 @@ t('materia e sezione separate da virgole non impediscono la query per estremi', 
 t('la punteggiatura finale non impedisce la query per estremi', () => {
   assert.strictEqual(
     buildSolrQuery({ query: 'Cass. n. 577/2008.' }),
-    'numdec:"577" AND anno:"2008"'
+    'numdec:"00577" AND anno:"2008"'
   );
 });
 
 t('la punteggiatura finale non impedisce la forma breve', () => {
   assert.strictEqual(
     buildSolrQuery({ query: '577/2008.' }),
-    'numdec:"577" AND anno:"2008"'
+    'numdec:"00577" AND anno:"2008"'
   );
 });
 
 t('il tipo di provvedimento non impedisce la query per estremi', () => {
   assert.strictEqual(
     buildSolrQuery({ query: 'sentenza n. 577/2008' }),
-    'numdec:"577" AND anno:"2008"'
+    'numdec:"00577" AND anno:"2008"'
   );
 });
 
@@ -220,7 +220,7 @@ t('un regio decreto citato per numero resta testo libero', () => {
 t('i filtri si applicano anche alla query per estremi', () => {
   assert.strictEqual(
     buildSolrQuery({ query: 'Cass. n. 577/2008', materia: 'civile' }),
-    'numdec:"577" AND anno:"2008" AND kind:"snciv"'
+    'numdec:"00577" AND anno:"2008" AND kind:"snciv"'
   );
 });
 
@@ -232,7 +232,7 @@ t('un anno senza numero resta testo libero', () => {
 });
 
 t('una query già in sintassi Solr resta invariata', () => {
-  const q = 'numdec:"577" AND anno:"2008"';
+  const q = 'numdec:"00577" AND anno:"2008"';
   assert.strictEqual(buildSolrQuery({ query: q }), q);
 });
 
@@ -250,7 +250,7 @@ t('il filtro --anno in conflitto con la citazione fallisce', () => {
 t('il filtro --anno coerente con la citazione non duplica la clausola', () => {
   assert.strictEqual(
     buildSolrQuery({ query: 'Cass. n. 577/2008', anno: 2008 }),
-    'numdec:"577" AND anno:"2008"'
+    'numdec:"00577" AND anno:"2008"'
   );
 });
 

@@ -221,6 +221,42 @@ t('non segnala un nome gia\' qualificato con il prefisso MCP', () => {
   assert.strictEqual(r.code, 0, 'i nomi mcp__ sono gia\' qualificati, output:\n' + r.output);
 });
 
+console.log('check-tool-names: agenti che applicano una skill');
+
+// Un agente riceve una skill in due modi: `Skill` in `tools` (la carica quando
+// serve) o il campo `skills` (precaricata all'avvio). In entrambi i casi la
+// esegue solo se ha anche gli strumenti che la skill dichiara.
+const AGENT_SKILLS = [
+  { agent: 'citation.md', preload: true, skills: ['citation-content-verify'] },
+  { agent: 'web-research-specialist.md', preload: true, skills: ['legal-web-research'] },
+  { agent: 'orchestrator.md', preload: false, skills: ['citation-content-verify'] },
+  { agent: 'researcher.md', preload: false, skills: ['italgiure-search', 'italgiure-browser'] },
+];
+
+/** Voci di un campo elenco del frontmatter (`tools`, `skills`). */
+function frontmatterList(rel, field) {
+  const content = fs.readFileSync(path.join(ROOT, 'bettercallclaude_italia', rel), 'utf8');
+  const m = content.split(/^---\r?$/m)[1].match(new RegExp('^' + field + ':\\r?\\n((?:  - .*\\r?\\n)+)', 'm'));
+  return m ? m[1].trim().split(/\r?\n/).map(l => l.trim().slice(2)) : [];
+}
+
+for (const { agent, preload, skills } of AGENT_SKILLS) {
+  t('agents/' + agent + ' riceve e puo\' eseguire ' + skills.join(', '), () => {
+    const tools = frontmatterList('agents/' + agent, 'tools');
+    if (preload) {
+      assert.deepStrictEqual(frontmatterList('agents/' + agent, 'skills'), skills, 'skill non precaricata');
+    } else {
+      assert.ok(tools.includes('Skill'), 'manca lo strumento Skill');
+    }
+    for (const s of skills) {
+      const needed = frontmatterList('skills/' + s + '/SKILL.md', 'tools');
+      assert.ok(needed.length > 0, 'nessuno strumento letto da ' + s);
+      const missing = needed.filter(x => !tools.includes(x));
+      assert.deepStrictEqual(missing, [], s + ', strumenti mancanti: ' + missing.join(', '));
+    }
+  });
+}
+
 console.log('check-tool-names: argomenti');
 
 t('rifiuta una directory inesistente', () => {
@@ -237,6 +273,44 @@ console.log('check-tool-names: corpus reale');
 t('il corpus reale del plugin non ha riferimenti rotti in prosa', () => {
   const r = run(path.join(ROOT, 'bettercallclaude_italia'));
   assert.strictEqual(r.code, 0, 'output:\n' + r.output);
+});
+
+console.log('check-tool-names: gate citazioni prima della consegna');
+
+// Il gate va richiamato nel testo E deve essere eseguibile: senza i tool della
+// skill nell'allowlist il testo puo' essere consegnato senza verifica.
+const GATE_SKILL = 'citation-content-verify';
+
+function splitFrontmatter(rel) {
+  const content = fs.readFileSync(path.join(ROOT, 'bettercallclaude_italia', rel), 'utf8');
+  const m = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+  assert.ok(m, 'frontmatter mancante in ' + rel);
+  const tools = m[1].split(/\r?\n/).filter(l => /^  - /.test(l)).map(l => l.slice(4).trim());
+  return { tools, body: m[2] };
+}
+
+const gateMcpTools = splitFrontmatter('skills/' + GATE_SKILL + '/SKILL.md').tools.filter(x => x.startsWith('mcp__'));
+
+for (const rel of [
+  'commands/legale.md',
+  'commands/legale-5step.md',
+  'commands/redazione.md',
+  'commands/flusso.md',
+  'commands/briefing.md',
+  'commands/legale-loop.md',
+  'agents/drafter.md',
+]) {
+  t(rel + ' richiama il gate e ha i tool per eseguirlo', () => {
+    const { tools, body } = splitFrontmatter(rel);
+    assert.ok(body.includes(GATE_SKILL), 'il testo non richiama ' + GATE_SKILL);
+    assert.ok(gateMcpTools.length > 0, 'nessun tool MCP letto dalla skill');
+    const missing = gateMcpTools.filter(x => !tools.includes(x));
+    assert.deepStrictEqual(missing, [], 'tool mancanti: ' + missing.join(', '));
+  });
+}
+
+t('il drafter puo\' caricare la skill del gate', () => {
+  assert.ok(splitFrontmatter('agents/drafter.md').tools.includes('Skill'));
 });
 
 cleanupTempDirs();

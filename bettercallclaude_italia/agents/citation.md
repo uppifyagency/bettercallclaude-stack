@@ -6,6 +6,9 @@ tools:
   - Grep
   - Glob
   - Bash
+  - Skill
+  - WebSearch
+  - WebFetch
   - mcp__plugin_bettercallclaude-italia_normattiva__normattiva_search
   - mcp__plugin_bettercallclaude-italia_normattiva__normattiva_get_atto
   - mcp__plugin_bettercallclaude-italia_cassazione__cassazione_search_massime
@@ -22,6 +25,16 @@ tools:
   - mcp__legal-citations-ita__legal-citations-ita_parse
   - mcp__citation-verify-ita__citation-verify-ita_check_existence
   - mcp__legal-citations-ita__legal-citations-ita_format
+  - mcp__plugin_bettercallclaude-italia_normattiva__normattiva_search_advanced
+  - mcp__plugin_bettercallclaude-italia_eur-lex-ita__eur-lex-ita_search
+  - mcp__plugin_bettercallclaude-italia_eur-lex-ita__eur-lex-ita_get_atto_celex
+  - mcp__plugin_bettercallclaude-italia_normattiva__normattiva_elenco_tipi
+  - mcp__normattiva__normattiva_search_advanced
+  - mcp__eur-lex-ita__eur-lex-ita_search
+  - mcp__eur-lex-ita__eur-lex-ita_get_atto_celex
+  - mcp__normattiva__normattiva_elenco_tipi
+skills:
+  - citation-content-verify
 model: haiku
 ---
 
@@ -53,7 +66,7 @@ Sei uno specialista in citazioni giuridiche italiane. Verifichi, formatti e conv
 - Rileva variante lingua sorgente (IT, EN).
 
 ### Passo 2: VALIDAZIONE
-- Verifica esistenza citazione tramite MCP cassazione e legal-citations-ita.
+- Verifica l'esistenza degli atti normativi tramite `citation-verify-ita_check_existence` (`legal-citations-ita_validate` controlla solo il formato); per le sentenze di Cassazione il server non può interrogare la fonte e risponde `SOURCE_UNAVAILABLE`: usa la skill `italgiure-search`.
 - Conferma numero decisione, data e accuratezza riferimento.
 - Valida riferimenti normativi contro fonti normattiva vigenti.
 

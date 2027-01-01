@@ -59,7 +59,7 @@ La correttezza formale NON e compito tuo — quella e di `italian-citation-forma
 
 ### Passo 0: Pre-Check Privacy
 
-Determina la modalita privacy attiva (file `.privacy-mode` o stato di sessione; default `balanced`, vedi `/bettercallclaude-italia:privacy`). Le chiamate MCP raggiungono server cloud remoti:
+Determina la modalita privacy attiva (impostazione `privacy_mode` del plugin; default `balanced`). Le chiamate MCP raggiungono server cloud remoti:
 
 - **Modalita `strict`**: le frasi di affermazione (claim) NON devono mai essere inviate a content-check cloud. Esegui solo verifiche di esistenza con query minime (numero sentenza, articolo), mai il testo della bozza; marca lo stato contenuto come `UNVERIFIED` con nota `(privacy-gated: esistenza confermata, contenuto non verificato in modalita strict)`. `citation-verify-ita_check_existence` invia solo la stringa della citazione: e compatibile con la modalita `strict`.
 - **Modalita `balanced`**: i passaggi privilegiati sono trattenuti; solo le frasi di affermazione non privilegiate possono alimentare le query.

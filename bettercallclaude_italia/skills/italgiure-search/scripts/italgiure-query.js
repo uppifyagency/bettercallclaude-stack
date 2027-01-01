@@ -3,10 +3,7 @@
  * Costruzione della query Solr di ItalGiure e mappatura della risposta.
  *
  * Puro di proposito: questo script NON fa richieste di rete. La gamba di rete
- * è `curl`, eseguita dalla skill, perché l'hook privacy del plugin
- * (NETWORK_COMMANDS in scripts/privacy-check.js) intercetta curl/wget/nc ma
- * non un `node script.js` che fa HTTP da sé. Se questo script facesse rete,
- * la chiamata uscirebbe dal perimetro di controllo del segreto professionale.
+ * è `curl`, eseguita da cassazione.sh o dalla skill.
  *
  * Divergenza dal server `cassazione`: qui il client è PIÙ preciso del
  * server. Il server non può osservare la semantica del proprio
@@ -98,6 +95,75 @@ function parseCitation(raw) {
   return { numero: m[1], anno: m[2] };
 }
 
+/** L'indice salva i numeri con almeno cinque cifre: "577" si trova solo come "00577". */
+function numeroIndice(numero) {
+  return String(Number(numero)).padStart(5, '0');
+}
+
+/**
+ * Query per la ricerca nel testo integrale: le parole vanno tutte presenti,
+ * le espressioni fra virgolette restano unite.
+ */
+function buildTestoIntegrale(opts) {
+  if (/[*?]/.test(String(opts.query || ''))) throw new Error('* e ? non valgono come caratteri jolly: scrivi la parola intera');
+  const pezzi = String(opts.query || '').match(/"[^"]+"|[^\s"]+/g) || [];
+  const termini = pezzi.filter(function (x) { return !/^(?:and|or|not)$/i.test(x); }).map(function (x) {
+    return x[0] === '"' ? x : x.replace(/([+\-!(){}[\]^~*?:\\/])/g, '\\$1');
+  });
+  if (!termini.length) throw new Error('indica i termini da cercare');
+  const filtri = [];
+  if (opts.sezione) {
+    if (!/^(?:[1-7]|L|U|F)$/i.test(opts.sezione)) throw new Error('sezione non valida: 1-7, L (lavoro), U (unite), F (feriale)');
+    filtri.push('szdec:"' + String(opts.sezione).toUpperCase() + '"');
+  }
+  const q = 'ocr:(' + termini.join(' AND ') + ')';
+  return [buildSolrQuery({ query: q, materia: opts.materia, anno: Number(opts.anno) || 0, tipo: opts.tipo })].concat(filtri).join(' AND ');
+}
+
+/**
+ * Query che recupera una decisione per estremi. L'indice usa l'anno di deposito;
+ * in penale si cita spesso la data di udienza, quindi con una data si cerca per data.
+ */
+function buildLettura(opts) {
+  const q = String(opts.query || '').trim();
+  if (!opts.materia) throw new Error('indica --materia civile o penale: lo stesso numero esiste in entrambe');
+  const n = /^(?:.*\bn\.?\s*)?(\d{1,6})(?=\s*(?:\/|del\b|,?\s*dep))/i.exec(q);
+  const deposito = /\bdep(?:\.|ositat\w*)?\s*(?:il\s+)?(?:\d{1,2}[/.]\d{1,2}[/.])?(\d{4})/i.exec(q);
+  const data = /\bdel\s+(\d{1,2})[/.](\d{1,2})[/.](\d{4})/i.exec(q);
+  const anno = /(?:\/|\bdel\s+)\s*(\d{4})\b/.exec(q);
+  if (!n || !(deposito || data || anno) || /\b(?:legge|d\.?\s?lgs|d\.?\s?l\.|art\.|decreto)/i.test(q)) throw new Error('indica numero e anno di deposito della decisione, per esempio 3734/2024, oppure n. 3734 del 23/11/2023');
+  const quando = deposito ? 'anno:"' + deposito[1] + '"' : data ? 'datdec:"' + data[3] + data[2].padStart(2, '0') + data[1].padStart(2, '0') + '"' : 'anno:"' + anno[1] + '"';
+  return buildSolrQuery({ query: 'numdec:"' + numeroIndice(n[1]) + '" AND ' + quando, materia: opts.materia });
+}
+
+const pulisci = function (t) { return String(t).replace(/<\/?em>/g, '').replace(/\s+/g, ' ').trim(); };
+
+/** Estremi e passaggi del testo in cui compaiono i termini cercati. */
+function formatEstratti(payload) {
+  const r = formatResponse(payload);
+  const h = payload.highlighting || {};
+  const righe = r.massime.map(function (m) {
+    const brani = ((h[m.id] || {}).ocr || []).map(function (b) { return '  > ' + pulisci(b); });
+    return ['- ' + (m.id.indexOf('snpen') === 0 ? 'Cass. pen., ' : 'Cass. civ., ') + m.estremi + ' (decisa il ' + m.dataDecisione + ')'].concat(brani).join('\n');
+  });
+  return 'Decisioni trovate: ' + r.totale + ', mostrate ' + righe.length + '. Fonte: ItalGiure (SentenzeWeb), testi integrali dal 2022.\n' +
+    (r.totale === 0 ? 'Nessuna decisione contiene tutti i termini: togline uno o usa un\'espressione piu\' breve.\n' : '') + righe.join('\n');
+}
+
+/** Testo della decisione: di norma dalla motivazione in diritto in poi. */
+function formatTesto(payload, tutto) {
+  const r = formatResponse(payload);
+  if (!r.totale) return 'NON TROVATA nell\'indice pubblico (copre le decisioni depositate dal 2022). Non significa che non esista: controlla numero, anno di deposito e materia.';
+  return payload.response.docs.map(function (d, i) {
+    const t = (Array.isArray(d.ocr) ? d.ocr.join(' ') : String(d.ocr || '')).replace(/[ \t]+/g, ' ');
+    // solo titoli in maiuscolo: "considerato che" a meta' frase taglierebbe via le ragioni
+    const m = tutto ? null : /(?:CONSIDERATO\s+IN\s+DIRITTO|RAGIONI\s+(?:IN\s+DIRITTO\s+)?DELLA\s+DECISIONE|MOTIVI\s+DELLA\s+DECISIONE)/.exec(t);
+    return [r.massime[i].estremi + ' (decisa il ' + r.massime[i].dataDecisione + ')',
+      m ? '[parte in fatto omessa: --tutto per leggerla]\n' + t.slice(m.index) : t,
+      Array.isArray(d.ocrdis) ? 'DISPOSITIVO: ' + d.ocrdis.join(' ') : ''].join('\n');
+  }).join('\n\n');
+}
+
 /**
  * Costruisce il parametro `q` della query Solr.
  *
@@ -130,7 +196,7 @@ function buildSolrQuery(opts) {
   if (sintassiSolr) {
     clauses.push(raw);
   } else if (citazione) {
-    clauses.push('numdec:"' + citazione.numero + '"');
+    clauses.push('numdec:"' + numeroIndice(citazione.numero) + '"');
     clauses.push('anno:"' + citazione.anno + '"');
   } else {
     const escaped = raw.replace(/([+\-!(){}[\]^"~*?:\\/])/g, '\\$1');
@@ -268,10 +334,15 @@ function parseArgs(argv) {
   const out = {};
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
+    if (a === '--tutto') continue;
+    if (['--query', '--materia', '--anno', '--tipo', '--sezione'].indexOf(a) === -1) throw new Error('argomento non riconosciuto: ' + a + '. I termini vanno in un solo argomento fra apici, le opzioni si scrivono "--anno 2025"');
+    if (argv[i + 1] === undefined) throw new Error(a + ' vuole un valore');
+    if (a === '--anno' && !/^\d{4}$/.test(argv[i + 1])) throw new Error('anno non valido: ' + argv[i + 1]);
     if (a === '--query') out.query = argv[++i];
     else if (a === '--materia') out.materia = argv[++i];
     else if (a === '--anno') out.anno = Number(argv[++i]);
     else if (a === '--tipo') out.tipo = argv[++i];
+    else if (a === '--sezione') out.sezione = argv[++i];
   }
   return out;
 }
@@ -295,7 +366,13 @@ async function main() {
     return;
   }
 
-  if (mode === 'format') {
+  if (mode === 'build-testo' || mode === 'build-lettura') {
+    const o = parseArgs(process.argv.slice(3));
+    process.stdout.write((mode === 'build-testo' ? buildTestoIntegrale(o) : buildLettura(o)) + '\n');
+    return;
+  }
+
+  if (mode === 'format' || mode === 'estratti' || mode === 'testo') {
     const raw = await readStdin();
     let payload;
     try {
@@ -303,7 +380,9 @@ async function main() {
     } catch (e) {
       throw new Error('format: lo stdin non contiene JSON valido — la ricerca è FALLITA, non vuota: ' + e.message);
     }
-    process.stdout.write(JSON.stringify(formatResponse(payload), null, 2) + '\n');
+    if (mode === 'testo' && payload.response && payload.response.numFound === 0) process.exitCode = 3; // non letta: non vale come fonte aperta
+    process.stdout.write((mode === 'format' ? JSON.stringify(formatResponse(payload), null, 2)
+      : mode === 'estratti' ? formatEstratti(payload) : formatTesto(payload, process.argv.includes('--tutto'))) + '\n');
     return;
   }
 
@@ -319,6 +398,10 @@ if (require.main === module) {
 
 module.exports = {
   buildSolrQuery: buildSolrQuery,
+  buildTestoIntegrale: buildTestoIntegrale,
+  buildLettura: buildLettura,
+  formatEstratti: formatEstratti,
+  formatTesto: formatTesto,
   formatResponse: formatResponse,
   parseArgs: parseArgs,
   ITALGIURE_BASE: ITALGIURE_BASE,

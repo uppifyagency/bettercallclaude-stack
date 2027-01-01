@@ -1,4 +1,4 @@
-[![Version](https://img.shields.io/badge/version-2.6.0-blue)](https://github.com/fedec65/bettercallclaude_italia/releases)
+[![Version](https://img.shields.io/badge/version-3.0.0-blue)](https://github.com/uppifyagency/bettercallclaude-stack/releases)
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-green)](LICENSE)
 [![Platform](https://img.shields.io/badge/platform-Cowork%20Desktop-orange)](https://claude.ai)
 [![Buy Me a Coffee](https://img.shields.io/badge/support-Buy%20Me%20a%20Coffee-yellow)](https://buymeacoffee.com/federicocesconi)
@@ -9,7 +9,13 @@
 
 <p align="center"><strong>Plugin di Intelligenza Legale Italiana per Cowork Desktop</strong></p>
 
-BetterCallClaude Italia trasforma la ricerca legale, la strategia di causa e la redazione documentale per gli avvocati italiani. Offre integrazione profonda con banche dati giuridiche italiane, analisi bilingue (IT/EN) e assistenza al rilevamento del segreto professionale — 22 agenti, 31 comandi, 19 skill e 10 server MCP che coprono ricerca sui precedenti della Cassazione, ricerca web su portali protetti da login, strategia processuale, analisi avversariale, redazione legale, calcolo dei termini processuali, verifica delle citazioni (`legal-persona-ita_compute_deadlines`, `citation-verify-ita_check_existence`), flussi di lavoro personalizzati, mappe decisionali per pratiche grandi e intelligenza documentale in tutte le 20 regioni italiane. Per chi preferisce elaborare contenuti soggetti al segreto professionale on-premise, il plugin include opzionalmente un wrapper locale Ollama (5 tool); la sua attivazione è una scelta dell’avvocato (è sufficiente installare Ollama e avviare `ollama serve`).
+> **Versione derivata e non ufficiale.** Questo è BetterCallClaude Stack, costruito su [BetterCallClaude Italia](https://github.com/fedec65/bettercallclaude_italia) di Federico Cesconi. Le novità della 3.0.0 sono nel [README principale](../README.md).
+>
+> Claude Code: `/plugin install bettercallclaude-italia --marketplace uppifyagency/bettercallclaude-stack`
+>
+> **Nessun filtro privacy automatico.** Dalla 3.0.0 il controllo sulle chiamate in uscita non c'è più. Dove le novità delle versioni precedenti, qui sotto, parlano di un "hook privacy", descrivono il progetto originale.
+
+BetterCallClaude Italia trasforma la ricerca legale, la strategia di causa e la redazione documentale per gli avvocati italiani. Offre integrazione profonda con banche dati giuridiche italiane, analisi bilingue (IT/EN) e assistenza al rilevamento del segreto professionale — 22 agenti, 32 comandi, 21 skill e 10 server MCP che coprono ricerca sui precedenti della Cassazione, ricerca web su portali protetti da login, strategia processuale, analisi avversariale, redazione legale, calcolo dei termini processuali, verifica delle citazioni (`legal-persona-ita_compute_deadlines`, `citation-verify-ita_check_existence`), flussi di lavoro personalizzati, mappe decisionali per pratiche grandi e intelligenza documentale in tutte le 20 regioni italiane. Per chi preferisce elaborare contenuti soggetti al segreto professionale on-premise, il plugin include opzionalmente un wrapper locale Ollama (5 tool); la sua attivazione è una scelta dell’avvocato (è sufficiente installare Ollama e avviare `ollama serve`).
 
 ---
 
@@ -97,7 +103,7 @@ BetterCallClaude Italia fornisce una metodologia strutturata per gestire il lavo
 ## Installazione
 
 1. In Cowork, clicca **Personalizza** > **Sfoglia plugin** > **Personali** > **+** > **Aggiungi marketplace da GitHub**
-2. Inserisci `fedec65/bettercallclaude_italia` e clicca **Sincronizza**
+2. Inserisci `uppifyagency/bettercallclaude-stack` e clicca **Sincronizza**
 3. Clicca **Installa** sulla scheda BetterCallClaude Italia
 
 I server MCP si connettono automaticamente via HTTP. Nessun Node.js, nessuna configurazione locale, nessuna chiave API richiesta.
@@ -137,7 +143,6 @@ I server MCP si connettono automaticamente via HTTP. Nessun Node.js, nessuna con
 | `/bettercallclaude-italia:start` | Onboarding — verifica MCP, guida playbook, esempi d'uso |
 | `/bettercallclaude-italia:doctor` | Diagnostica server MCP con guida contestuale |
 | `/bettercallclaude-italia:configurazione` | Alias per /start (deprecato) |
-| `/bettercallclaude-italia:privacy` | Visualizza e cambia la modalita privacy del segreto professionale |
 | `/bettercallclaude-italia:versione` | Visualizza versione plugin e stato sistema |
 | `/bettercallclaude-italia:aiuto` | Mostra il riferimento completo dei comandi |
 
@@ -250,18 +255,9 @@ Per aggiungere un dominio: chiedi a `/bettercallclaude-italia:ricerca-web` di ce
 
 ## Privacy
 
-BetterCallClaude Italia include un hook `PreToolUse` di assistenza al rilevamento del segreto professionale (Art. 622 CP, L. 247/2012, CDF Art. 13). L'hook scansiona le chiamate tool in uscita (Write, Edit, MultiEdit, WebFetch, Bash e tutti i tool MCP) per indicatori di privilegio in italiano e inglese. I tool locali `mcp__ollama__*` (wrapper spedito con il plugin) sono esclusi dal controllo: non trasmettono dati all'esterno e sono sempre esenti, anche in modalità strict.
+Il plugin non controlla automaticamente ciò che esce dal computer e non chiede conferme. La regola sta nelle istruzioni: all'esterno vanno solo termini giuridici generici, mai nomi, codici, importi o testi della pratica. Per elaborare contenuto riservato in locale c'è il wrapper `ollama` (avvia `ollama serve`).
 
-| Modalità | Pattern forti | Pattern deboli+contesto | Tool locali |
-|----------|--------------|------------------------|--------|
-| `strict` | **Bloccato** (deny) | **Bloccato** (deny) | Sempre permesso |
-|          | Contenuto non privilegiato passa (server MCP cloud usabili) | | |
-| `balanced` | **Conferma richiesta** (ask) | **Conferma richiesta** (ask) | Sempre permesso |
-| `cloud` | **Conferma richiesta** (ask) | Permesso senza prompt | Sempre permesso |
-
-La modalità si configura con `/bettercallclaude-italia:privacy strict|balanced|cloud` (default: `balanced`). In modalità `strict`, il contenuto privilegiato è bloccato ma le chiamate senza pattern privilegiati passano normalmente (i server MCP cloud restano usabili per la ricerca). Il plugin include già il wrapper locale `mcp__ollama__*` (5 tool, nessuna configurazione richiesta oltre ad avere Ollama installato): per elaborare contenuto privilegiato on-premise in strict mode avvia `ollama serve`. Senza daemon i tool sono comunque esenti ma restituiscono un errore di connessione — il plugin continua a funzionare sui 9 server remoti.
-
-> **Nota**: L'hook privacy è una tecnologia assistiva e non garantisce la conformità all'Art. 622 CP o alla L. 247/2012 / CDF Art. 13. Gli avvocati restano professionalmente responsabili della protezione della confidenzialità del cliente. Il rilevamento è basato su pattern e può essere eluso da formulazioni non standard.
+L'avvocato resta responsabile del segreto professionale (art. 622 c.p., L. 247/2012, art. 13 CDF).
 
 ---
 
@@ -282,13 +278,13 @@ La modalità si configura con `/bettercallclaude-italia:privacy strict|balanced|
 
 ## Autore
 
-Federico Cesconi — [fedec65/bettercallclaude_italia](https://github.com/fedec65/bettercallclaude_italia)
+Progetto originale: Federico Cesconi — [fedec65/bettercallclaude_italia](https://github.com/fedec65/bettercallclaude_italia)
 
 ## Licenza
 
 AGPL-3.0 — Vedi [LICENSE](LICENSE) per i termini completi.
 
-[Supporta il progetto](https://buymeacoffee.com/federicocesconi)
+[Supporta il progetto originale](https://buymeacoffee.com/federicocesconi)
 
 ---
 

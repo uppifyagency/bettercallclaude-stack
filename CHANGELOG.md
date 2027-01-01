@@ -4,6 +4,34 @@ All notable changes to BetterCallClaude Italia will be documented in this file.
 
 ---
 
+## [3.0.0] - 2027-01-01
+
+Prima versione di **BetterCallClaude Stack**, derivata e non ufficiale. Modifiche di uppifyagency su BetterCallClaude Italia 2.6.0 di Federico Cesconi. La 2.6.1 qui sotto corrisponde a due proposte inviate al progetto originale e non ancora accolte.
+
+### Added
+- **`modo-avvocato`**: ingresso unico per il lavoro legale. Capisce la situazione, sceglie uno dei 14 playbook e guida gli esperti. Parte da solo o con `/bettercallclaude-italia:modo-avvocato`.
+- **Motore dei passi** (`scripts/regia.js`, `regia/percorsi.json`): nei playbook che consegnano un testo registra chi ha lavorato e su quale versione, e ammette la consegna solo dopo contraddittorio e verifica delle citazioni. Dopo due versioni bocciate si consegna con riserve dichiarate, senza restare in attesa. `regia-accetta` e `regia-abbandona` valgono solo se li scrive l'utente.
+- **Attivazione automatica** (impostazione `regia`: `automatica`, `su-richiesta`, `sempre`): a ogni messaggio Claude valuta se e' lavoro legale e in quel caso parte da `modo-avvocato`.
+- **Calcolo locale dei termini** (`scripts/termini.js`): avanti e a ritroso, con sospensione feriale, festivi e sabato secondo il rito. Lo strumento remoto ignora la sospensione feriale nel penale e nell'amministrativo.
+- **Ricerca nel testo integrale della Cassazione** (`cassazione.sh cerca` e `leggi`): passaggi pertinenti e motivazione delle decisioni depositate dal 2022, senza credenziali.
+
+### Fixed
+- **Ricerca per estremi sotto il numero 10000**: l'indice salva i numeri con cinque cifre, quindi `n. 3734/2024` dava sempre zero risultati e una decisione esistente sembrava inesistente.
+
+### Removed
+- **Controllo privacy automatico**: tolti l'hook, il comando `/privacy` e le impostazioni `scan_local_writes` e `privacy_exempt_paths`. Il plugin non chiede piu' conferme e non filtra cio' che esce dal computer: la regola di inviare solo termini giuridici generici resta nelle istruzioni.
+
+---
+
+## [2.6.1] - 2026-12-25
+
+### Fixed
+- **Verifica sostanziale delle citazioni non collegata alla consegna**: `/legale`, `/legale-5step`, `/redazione`, `/flusso` e l'agente `drafter` potevano consegnare un testo con citazioni giuridiche senza passare da `citation-content-verify`, a differenza di `/briefing`, `/legale-loop`, `/verifica` e dell'orchestratore. Ora il gate è richiamato prima della consegna e le allowlist includono gli strumenti che la skill usa, in entrambe le convenzioni di nome; il `drafter` riceve anche `Skill`, `WebSearch` e `WebFetch`. Un test in `check-tool-names.test.js` impedisce la regressione.
+- **`legal-citations-ita_validate` presentato come verifica di esistenza**: il tool controlla solo il formato (risponde `valid: true` anche per `D.Lgs. 9999/2015`, che non esiste). Skill e agenti ora indicano `citation-verify-ita_check_existence` per l'esistenza degli atti normativi e, per le sentenze di Cassazione, la skill `italgiure-search`, perché il server risponde `SOURCE_UNAVAILABLE`. Allowlist rigenerate di conseguenza.
+- **`/legale` dichiarava impossibile l'avvio di `/briefing` da parte del modello**: in Claude Code un comando senza `disable-model-invocation` è invocabile. Ora `/legale` lo avvia dove l'host lo consente e altrimenti chiede all'utente di lanciarlo, come prima, senza mai dichiarare avviato un briefing che non è partito.
+
+---
+
 ## [2.6.0] - 2026-11-24
 
 ### Added
