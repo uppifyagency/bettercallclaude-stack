@@ -85,11 +85,15 @@ function articolo(html, numero) {
   if (!titolo || titolo[1].replace(/\s/g, '') !== numero || testo.length < 45 || testo.length > 32000) throw Error('Articolo non riscontrato');
   return testo;
 }
-async function norma({ codice, numero }, al) {
+function urlNorma({ codice, numero }, al) {
   if (!Object.hasOwn(codici, codice) || !/^\d{1,4}(-bis|-ter|-quater)?$/.test(numero)) throw Error('Estremi non validi');
   dataValida(al);
-  const url = 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:' + codici[codice] + '~art' + numero + '!vig=' + al;
-  return { tipo: 'Normattiva', numero: codice + ' art. ' + numero, url, al, testo: articolo(await scarica(url), numero) };
+  // Normattiva usa art16bis nell'URN ma mostra 16-bis nel testo.
+  return 'https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:' + codici[codice] + '~art' + numero.replace('-', '') + '!vig=' + al;
+}
+async function norma({ codice, numero }, al) {
+  const url = urlNorma({ codice, numero }, al);
+  return { tipo: 'Normattiva', numero: codice + ' art. ' + numero, url, al, testo: articolo(await scarica(url, ['--compressed']), numero) };
 }
 async function ricerca(piano, al) {
   const fonti = [], ricerche = [], problemi = [];
@@ -111,4 +115,4 @@ async function ricerca(piano, al) {
   }
   return { al, ricerche, problemi, fonti: fonti.map((f, i) => ({ ...f, chiave: 'F' + (i + 1) })) };
 }
-module.exports = { ricerca, norma, articolo, termini, lessico, dataValida };
+module.exports = { ricerca, norma, urlNorma, articolo, termini, lessico, dataValida };

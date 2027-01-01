@@ -76,3 +76,11 @@ test('ricerca con lessico chiuso, data valida e articolo richiesto', () => {
   assert.ok(!F.articolo(html, '12').includes('Menu'));
   assert.throws(() => F.articolo(html.slice(0, -10), '12'));
 });
+
+test('il suffisso non si perde nel passaggio tra URN e titolo su Normattiva', () => {
+  const frase = '<div class="bodyTesto"><div>Art. 16-bis.</div> Testo inventato per un controllo del selettore.</div>';
+  assert.ok(F.urlNorma({ codice: 'cp', numero: '16-bis' }, '2026-11-29').endsWith('~art16bis!vig=2026-11-29'));
+  assert.ok(F.articolo(frase, '16-bis').includes('inventato'));
+  assert.throws(() => F.articolo(frase, '16'));
+  assert.throws(() => F.articolo(frase.replace('-bis', ''), '16-bis'));
+});
