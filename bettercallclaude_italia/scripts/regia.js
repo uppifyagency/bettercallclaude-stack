@@ -17,6 +17,7 @@ const R = require('./regia/registro');
 const C = require('./regia/confronto');
 
 const AIUTO = `Comandi:
+  ricorso <fascicolo.md> <richiesta.txt> [--al AAAA-MM-GG]   istruttoria indipendente con Codex, solo uso interno
   apri <percorso> <slug> [--documento <file> (--precedente <file> | --prima-versione)] [--allegato <file>]...
                                            --documento per un testo con versioni da confrontare, --allegato per fascicoli e materiali
   documento <file> [--precedente <file> | --prima-versione ["<motivo>"]]   registra una nuova versione ricevuta
@@ -602,6 +603,12 @@ function principale() {
   }
   try {
     if (!progetto && nome && !/^(aiuto|--help)$/.test(nome)) throw new Error('manca la radice del progetto: regia.js --progetto <radice> <comando>');
+    if (nome === 'ricorso') {
+      require('./ricorso/esegui').esegui(progetto, args, comando)
+        .then(r => console.log(JSON.stringify(r)))
+        .catch(err => { console.error('Regia:', err.message); process.exitCode = 1; });
+      return;
+    }
     process.stdout.write(`${comando(nome || 'aiuto', args, progetto)}\n`);
   } catch (err) { process.stderr.write(`Regia: ${err.message}\n`); process.exitCode = 1; }
 }

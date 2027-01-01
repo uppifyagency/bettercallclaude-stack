@@ -7,7 +7,7 @@
     "build:ollama": "cd bettercallclaude_italia/mcp-servers/ollama && npm install && npm run build:bundle",
     "package": "bash scripts/package-plugin.sh",
     "validate": "node scripts/validate-plugin.js",
-    "test": "node scripts/check-tool-names.test.js && node scripts/check-cassazione-narrative.test.js && node scripts/check-ricerca-web.test.js && node scripts/generate-tool-frontmatter.test.js && node bettercallclaude_italia/skills/italgiure-search/scripts/italgiure-query.test.js && node --test bettercallclaude_italia/scripts/regia.test.js bettercallclaude_italia/scripts/termini.test.js"
+    "test": "node scripts/check-tool-names.test.js && node scripts/check-cassazione-narrative.test.js && node scripts/check-ricerca-web.test.js && node scripts/generate-tool-frontmatter.test.js && node bettercallclaude_italia/skills/italgiure-search/scripts/italgiure-query.test.js && node --test bettercallclaude_italia/scripts/ricorso.test.js bettercallclaude_italia/scripts/regia.test.js bettercallclaude_italia/scripts/termini.test.js"
   },
   "repository": {
     "type": "git",

@@ -39,6 +39,8 @@ function iniziale() {
 function applica(s, e) {
   const n = { ...s };
   switch (e.tipo) {
+    case 'istruttoria': return { ...s, rigorosa: true, verificata: null };
+    case 'verifica-ricorso': return { ...s, verificata: e.ok ? e.versione : null };
     case 'apri':
       return { ...iniziale(), percorso: e.percorso, origine: e.percorso };
     case 'avvio':
@@ -135,6 +137,7 @@ function superato(s, passo, mondo) {
     && s.accettata.versione === versione(mondo) && s.accettata.aperte[passo.id] === e;
 }
 function completo(s, percorsi, mondo) {
+  if (s.rigorosa && s.verificata !== versione(mondo)) return false;
   const p = percorsi[s.percorso];
   return Boolean(p && mondo.bozza && !s.attesi.length && passi(s, percorsi).every((x) => superato(s, x, mondo)));
 }
@@ -160,6 +163,7 @@ function aperte(s, percorsi, mondo) {
 }
 /** Si consegna con riserva solo se ogni giudice ha risposto su questa versione e chi non approva lo ha gia' fatto piu' volte. */
 function riservabile(s, percorsi, mondo) {
+  if (s.rigorosa) return false;
   if (!mondo.bozza || s.attesi.length) return false;
   const elenco = passi(s, percorsi);
   if (!elenco.length || elenco.every((x) => superato(s, x, mondo))) return false;
@@ -210,6 +214,7 @@ function decidiConsegna(s, percorsi, mondo, { cambiaMerito = false, documentoCam
 }
 
 function prossimaAzione(s, percorsi, mondo) {
+  if (s.rigorosa && s.verificata !== versione(mondo)) return "Istruttoria indipendente incompleta o sospesa. Nessuna consegna automatica. Verifica esito.json.";
   if (s.attesi.length) return `L'utente ha citato file non registrati: ${s.attesi.join(', ')}. Registrali con "documento <file>" o "allegato <file>", oppure dichiara "documento --nessuno <motivo>".`;
   const ko = bocciati(s, percorsi, mondo);
   if (riservabile(s, percorsi, mondo)) return `Le verifiche non hanno approvato piu' versioni (${Object.keys(aperte(s, percorsi, mondo)).join(', ')}). Se basta un taglio fallo e rilancia una volta; altrimenti esegui "consegna --con-riserve" e riporta le riserve nelle prime righe. Non fermarti ad aspettare l'utente.`;

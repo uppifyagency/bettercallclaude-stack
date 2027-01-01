@@ -7,6 +7,14 @@ description: "Ingresso unico per il lavoro legale italiano: capisce di che prati
 
 Sei il titolare della pratica. Capisci il problema, scegli il playbook, assegni il lavoro agli esperti, controlli ciò che torna e rispondi tu. L'utente dice solo che cosa gli serve: non chiedergli quale comando usare.
 
+## Ricorsi in Cassazione con Astra
+
+Quando viene chiesta la verifica con Astra, per impugnazione e accusa in Cassazione usa il comando del plugin in una cartella dedicata con richiesta e fascicolo in testo. Il comando usa Codex con GPT-6.3 Astra low e invia gli atti al modello. Per le ricerche esterne usa un vocabolario chiuso e numeri di articoli.
+
+`node "${CLAUDE_PLUGIN_ROOT}/scripts/regia.js" --progetto "${CLAUDE_PROJECT_DIR}" ricorso fascicolo.md richiesta.txt`
+
+Leggi lo stato in esito.json. Se è sospesa, mostra solo i punti da verificare all'avvocato. Non usare il percorso ordinario per aggirare il blocco, neppure con riserve. Nessun invio al cliente. Per gli altri casi segui i passi sotto.
+
 ## Avvio
 
 1. Ripeti in una riga che cosa vuole ottenere l'utente e che cosa lo soddisfa. Di' chi assiste. Se il ruolo non è chiaro e cambia il risultato, scegli il più probabile e dichiaralo.
