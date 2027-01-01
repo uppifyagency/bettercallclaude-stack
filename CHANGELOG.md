@@ -4,6 +4,15 @@ All notable changes to BetterCallClaude Italia will be documented in this file.
 
 ---
 
+## [3.1.0] - 2027-01-01
+
+### Added
+- Il comando `ricorso` esegue tre letture indipendenti con Astra tramite Codex, confronta le conclusioni e richiede un riesame in caso di disaccordo.
+- La regia collega le verifiche alla versione della bozza e sospende la consegna se restano rilievi. Il risultato è destinato alla revisione di un avvocato. [Guida e limiti](docs/stack/ricorsi-astra.md).
+
+### Fixed
+- La ricerca su Normattiva conserva i suffissi degli articoli e scarta le pagine con un titolo diverso da quello richiesto.
+
 ## [3.0.0] - 2027-01-01
 
 Prima versione di **BetterCallClaude Stack**, derivata e non ufficiale. Modifiche di uppifyagency su BetterCallClaude Italia 2.6.0 di Federico Cesconi. La 2.6.1 qui sotto corrisponde a due proposte inviate al progetto originale e non ancora accolte.

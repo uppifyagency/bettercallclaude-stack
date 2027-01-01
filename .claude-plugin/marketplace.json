@@ -9,7 +9,7 @@
     {
       "name": "bettercallclaude-italia",
       "description": "Unofficial fork of BetterCallClaude Italia by Federico Cesconi: one entry point, 14 playbooks, enforced review steps, Cassazione full-text search and local deadline calculation.",
-      "version": "3.0.0",
+      "version": "3.1.0",
       "source": "./bettercallclaude_italia",
       "author": {
         "name": "uppifyagency"
